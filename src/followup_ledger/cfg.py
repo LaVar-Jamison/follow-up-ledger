@@ -150,31 +150,34 @@ def approve_release(ledger: Ledger, actor: Actor, release_id: str) -> dict:
     """I-13 POST /releases/{id}/approve. Refused below thresholds or for a stale rules version."""
     if actor.role != "administrator":
         raise Forbidden("Only the office administrator may approve a release.")
-    with ledger.tx() as conn:
+    with ledger.read() as conn:
         rel = conn.execute("SELECT * FROM release WHERE release_id=?", (release_id,)).fetchone()
-        if not rel:
-            raise NotFound("No such release.")
-        if not rel["meets_thresholds"]:
+    if not rel:
+        raise NotFound("No such release.")
+    if not rel["meets_thresholds"]:
+        # The refusal is recorded in its own transaction so it survives the refusal.
+        with ledger.tx():
             aud.append(ledger, actor, "release_approval_refused", object_ref=f"release:{release_id}",
                        after={"conflict_recall": rel["conflict_recall"], "item_precision": rel["item_precision"],
                               "ungrounded_count": rel["ungrounded_count"]})
-            raise GuardViolation(
+        raise GuardViolation(
                 f"Approval refused: evaluation is below the NFR-11 thresholds (conflict recall "
                 f"{rel['conflict_recall']:.2f} vs {CONFLICT_RECALL_MIN}, item precision "
                 f"{rel['item_precision']:.2f} vs {ITEM_PRECISION_MIN}, ungrounded "
                 f"{rel['ungrounded_count']} vs {UNGROUNDED_MAX}).", code="below_threshold")
-        current = rules_version(ledger)
-        if rel["rules_version"] != current:
-            raise GuardViolation(f"Approval refused: this release was evaluated under rules "
-                                 f"{rel['rules_version']} but the current rules are {current}. Re-run the evaluation.",
-                                 code="stale_rules")
+    current = rules_version(ledger)
+    if rel["rules_version"] != current:
+        raise GuardViolation(f"Approval refused: this release was evaluated under rules "
+                             f"{rel['rules_version']} but the current rules are {current}. Re-run the evaluation.",
+                             code="stale_rules")
+    with ledger.tx() as conn:
         _retire_active(ledger, actor, f"superseded by {release_id}")
         conn.execute("UPDATE release SET active=1, approved_by=?, approved_at=?, retired_reason=NULL"
                      " WHERE release_id=?", (actor.actor_id, ledger.clock.now(), release_id))
         aud.append(ledger, actor, "release_approved", object_ref=f"release:{release_id}",
                    model_version=rel["model_version"], prompt_version=rel["prompt_version"],
                    after={"rules_version": rel["rules_version"]})
-    return dict(conn.execute("SELECT * FROM release WHERE release_id=?", (release_id,)).fetchone())
+        return dict(conn.execute("SELECT * FROM release WHERE release_id=?", (release_id,)).fetchone())
 
 
 def active_release(ledger: Ledger) -> dict | None:

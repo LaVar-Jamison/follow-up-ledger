@@ -1,0 +1,71 @@
+{% extends "base.html" %}{% import "_m.html" as m %}{% set it = item %}
+{% block title %}{{ it.subject }} - Follow-Up Ledger{% endblock %}
+{% macro owner_fields(required=False) %}<div class="row"><div><label>Owner</label><select name="owner_id"><option value="">{{ '(choose)' if required else '(leave unassigned)' }}</option>{% for u in users %}<option value="{{ u.user_id }}" {% if it.owner_id == u.user_id %}selected{% endif %}>{{ u.name }} ({{ u.role }})</option>{% endfor %}</select></div>
+<div><label>Due date (operational)</label><input type="date" name="due_date" value="{{ it.due_date or '' }}"></div>
+<div><label>Due-date basis</label><input type="text" name="due_basis" value="{{ it.due_basis or '' }}" placeholder="e.g. 30 days after request sent on 2026-12-01"></div></div>{% endmacro %}
+{% macro form_open(action) %}<form method="post" action="/items/{{ it.item_id }}/actions"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="action" value="{{ action }}"><input type="hidden" name="expected_version" value="{{ it.version }}">{% endmacro %}
+{% block body %}
+<p class="small"><a href="/matters/{{ it.matter_id }}">&larr; {{ it.matter_id }} ({{ it.matter_client_name }})</a></p>
+<h1>{{ it.subject }}</h1>
+<p>{{ m.state(it.state) }} {{ m.label(it.provenance_label, labels) }} {{ m.flags(it) }} <span class="muted small">version {{ it.version }}</span></p>
+<div class="grid cols-2">
+<div class="grid">
+<div class="card"><h2>Item</h2><div class="kv">
+<div>Trigger</div><div>{{ it.trigger_type }}</div><div>Counterparty</div><div>{{ it.counterparty or '-' }}</div>
+<div>Owner</div><div>{{ names.get(it.owner_id, 'Unassigned') if it.owner_id else 'Unassigned' }}</div>
+<div>Due</div><div>{{ m.due(it) }}{% if it.due_basis %}<div class="small muted">basis: {{ it.due_basis }}</div>{% endif %}</div>
+<div>Source</div><div>{{ m.src(it) }}{% if it.src_passage %}<div class="passage">{{ it.src_passage }}</div>{% endif %}</div>
+{% if it.run_id %}<div>Proposed by</div><div>{{ it.model_version }} / prompt {{ it.prompt_version }} (run <a href="/runs/{{ it.run_id }}">{{ it.run_id }}</a>), confidence {{ it.confidence_band or 'n/a' }}</div>{% endif %}
+{% if it.escalation_condition %}<div>Escalation</div><div>Matched {{ it.escalation_condition }}</div>{% endif %}
+{% if it.wrong_matter_hold %}<div>Wrong matter?</div><div><b>Document says:</b> {{ it.identifying.get('client_name','?') }}, incident {{ it.identifying.get('incident_date','?') }}<br><b>This matter:</b> {{ it.matter_client_name }}, incident {{ it.matter_incident_date }}</div>{% endif %}
+{% if it.state == 'CLOSED' %}<div>Closed</div><div>{{ it.resolution_type }} by {{ names.get(it.closed_by, it.closed_by) }} at {{ it.closed_at[:16] }}; evidence: {{ it.evidence_ref }}</div>{% endif %}
+{% if it.resolution_basis %}<div>Conflict resolution</div><div>{{ it.resolution_basis }}</div>{% endif %}
+</div><p class="notice" style="margin-top:8px">{{ notice }}</p></div>
+{% if it.facts %}<div class="card"><h2>Facts</h2><table><tr><th>Role</th><th>Fact</th><th>Value</th><th>Label</th><th>Source</th></tr>
+{% for f in it.facts %}<tr><td class="small">{{ f.role }}</td><td class="mono">{{ f.subject_key }}</td><td><b>{{ f.value }}</b>{% if it.accepted_fact_id == f.fact_id %} <span class="pill st-OPEN">accepted</span>{% endif %}</td><td>{{ m.label(f.provenance_label, labels) }}</td>
+<td class="small">{% if f.src_document_id %}<a href="/documents/{{ f.src_document_id }}/pages/{{ f.src_page or 1 }}{% if f.src_line_start %}?hl={{ f.src_line_start }}-{{ f.src_line_end }}{% endif %}">document, p.{{ f.src_page }}</a>{% else %}{{ f.src_communication }}{% endif %} ({{ f.src_date }})<div class="muted">{{ f.src_passage or '' }}</div></td></tr>{% endfor %}</table>
+<p class="small muted">Fact values are never edited. A correction adds a new fact; a conflict keeps both until a person resolves it.</p></div>{% endif %}
+{% if it.links %}<div class="card"><h2>Links</h2><table><tr><th>Kind</th><th>From</th><th>To</th><th>Status</th></tr>
+{% for l in it.links %}<tr><td>{{ l.kind }}</td><td><a href="/items/{{ l.from_id }}">{{ l.from_subject }}</a></td><td><a href="/items/{{ l.to_id }}">{{ l.to_subject }}</a></td><td class="small">{{ l.status }}{% if l.decision %}: {{ l.decision }} by {{ names.get(l.decided_by, l.decided_by) }}{% endif %}</td></tr>{% endfor %}</table></div>{% endif %}
+</div>
+<div class="grid">
+<div class="card"><h2>Actions</h2>
+{% if it.state == 'ESCALATED' and me.role != 'attorney' %}<p>This item is in the attorney queue. Only a recorded attorney decision moves it.</p>{% endif %}
+{% if it.state in ('CLOSED','REJECTED') %}<p class="muted">No further actions: the item is {{ it.state }}.</p>{% endif %}
+{% for a in actions %}
+{% if a == 'confirm' %}<details class="act" open><summary>Confirm candidate</summary>{{ form_open('confirm') }}
+{% if it.escalation_match %}<p class="small"><b>Matched the escalation list.</b> On confirmation it goes to the attorney queue.</p>{% endif %}
+{{ owner_fields() }}{% if it.trigger_type != 'conflicting' %}<label>Provenance label</label><select name="provenance_label"><option value="extracted">{{ labels.extracted }}</option><option value="verified">{{ labels.verified }} (I checked the source)</option></select>{% else %}<p class="small">Both facts will be labeled Conflicting.</p>{% endif %}
+<p class="small muted">Without owner, due date and basis the item becomes UNASSIGNED and goes to the administrator's queue.</p><button class="btn">Confirm</button></form></details>
+{% elif a == 'correct' %}<details class="act"><summary>Correct</summary>{{ form_open('correct') }}
+<label>Subject</label><input type="text" name="subject" value="{{ it.subject }}"><label>Counterparty</label><input type="text" name="counterparty" value="{{ it.counterparty }}">
+{% for f in it.facts if f.role == 'subject' %}<label>Corrected value for {{ f.subject_key }} (old value stays in the trail)</label><input type="text" name="fact_value" value="{{ f.value }}">{% endfor %}
+{% if it.state == 'CANDIDATE' %}{{ owner_fields() }}{% endif %}<label>Reason (optional)</label><input type="text" name="reason"><p><button class="btn">Save correction</button></p></form></details>
+{% elif a == 'reject' %}<details class="act"><summary>Reject candidate</summary>{{ form_open('reject') }}<label>Reason (required)</label><input type="text" name="reason" required><p><button class="btn danger">Reject</button></p></form></details>
+{% elif a == 'assign' %}<details class="act" {% if it.state in ('UNASSIGNED','DECIDED') %}open{% endif %}><summary>Assign owner and due date</summary>{{ form_open('assign') }}{{ owner_fields(True) }}<p><button class="btn">Assign</button></p></form></details>
+{% elif a == 'flag_escalation' %}<details class="act"><summary>Flag for attorney review</summary>{{ form_open('flag_escalation') }}<label>Why does this need an attorney? (required)</label><input type="text" name="reason" required><p><button class="btn danger">Send to attorney queue</button></p></form></details>
+{% elif a in ('merge','keep_both') %}{% set dl = it.links|selectattr('kind','equalto','duplicate_of')|selectattr('status','equalto','proposed')|selectattr('from_id','equalto',it.item_id)|list %}
+{% if dl %}<details class="act" open><summary>{{ 'Merge into the earlier item' if a == 'merge' else 'Keep both items' }}</summary>{{ form_open(a) }}<input type="hidden" name="link_id" value="{{ dl[0].link_id }}"><p class="small">Possible duplicate of <a href="/items/{{ dl[0].to_id }}">{{ dl[0].to_subject }}</a>.</p><label>Reason (required)</label><input type="text" name="reason" required><p><button class="btn {{ 'danger' if a == 'merge' else 'secondary' }}">{{ 'Merge' if a == 'merge' else 'Keep both' }}</button></p></form></details>{% endif %}
+{% elif a == 'resolve_conflict' %}<details class="act" open><summary>Resolve conflict</summary>{{ form_open('resolve_conflict') }}
+{% for f in it.facts %}<label><input type="radio" name="accepted_fact_id" value="{{ f.fact_id }}" required> Accept <b>{{ f.value }}</b> ({{ f.role }} fact)</label>{% endfor %}
+<label>Basis (required)</label><input type="text" name="basis" required><p class="small muted">Neither value is edited or deleted.</p><button class="btn">Record resolution</button></form></details>
+{% elif a == 'decide' %}<details class="act" open><summary>Attorney decision</summary>{{ form_open('decide') }}
+<label>Decision (required)</label><textarea name="decision_text" required></textarea>
+<label>Disposition</label><select name="disposition"><option value="return_to_staff">Return to staff</option><option value="close">Close the item</option></select>
+<label>Evidence reference (optional)</label><input type="text" name="evidence_ref"><p><button class="btn">Record decision</button></p></form></details>
+{% elif a == 'close' %}<details class="act"><summary>Close</summary>{{ form_open('close') }}
+<label>Resolution type</label><select name="resolution_type">{% for t in resolution_types %}<option>{{ t }}</option>{% endfor %}</select>
+<label>Evidence reference (required)</label><input type="text" name="evidence_ref" required placeholder="document id, call log, letter date"><label>Note (optional)</label><input type="text" name="reason"><p><button class="btn">Close item</button></p></form></details>
+{% elif a == 'reassign_matter' %}<details class="act" open><summary>Move document to the right matter</summary>{{ form_open('reassign_matter') }}
+<label>Target matter (you must be authorized for both)</label><select name="target_matter_id">{% for x in other_matters %}<option>{{ x }}</option>{% endfor %}</select><label>Reason</label><input type="text" name="reason"><p><button class="btn">Reassign</button></p></form></details>
+{% elif a == 'clear_rereview' %}<details class="act" open><summary>Clear re-review flag</summary>{{ form_open('clear_rereview') }}<label>What did you check? (required)</label><input type="text" name="reason" required><p><button class="btn">Clear flag</button></p></form></details>
+{% endif %}{% endfor %}
+</div>
+{% if it.decisions %}<div class="card"><h2>Attorney review</h2>{% for d in it.decisions %}<div class="kv"><div>Condition</div><div>{{ d.condition }}</div><div>Flagged by</div><div>{{ names.get(d.flagged_by, d.flagged_by) }} at {{ d.flagged_at[:16] }}</div>
+<div>Decision</div><div>{% if d.decided_by %}{{ d.decision_text }}<div class="small">{{ d.disposition }} by {{ names.get(d.decided_by, d.decided_by) }} at {{ d.decided_at[:16] }}</div>{% else %}<span class="due-overdue">Awaiting attorney</span>{% endif %}</div></div>{% endfor %}</div>{% endif %}
+<div class="card"><h2>Trail</h2><table class="trail"><tr><th>When</th><th>Who</th><th>Action</th><th>Change</th></tr>
+{% for t in it.trail %}<tr><td>{{ t.at[:16] }}</td><td>{{ 'System' if t.actor_type == 'system' else names.get(t.actor_id, t.actor_id) }}</td><td>{{ t.action }}</td>
+<td class="mono">{% if t.before %}{% for k, v in t.before.items() %}{{ k }}: {{ v }} &rarr; {{ t.after.get(k) }}<br>{% endfor %}{% endif %}{% if t.reason %}<i>{{ t.reason }}</i>{% endif %}</td></tr>{% endfor %}</table>
+<p class="small"><a href="/audit?item={{ it.item_id }}">Full audit history</a></p></div>
+</div></div>
+{% endblock %}

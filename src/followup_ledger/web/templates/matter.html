@@ -1,0 +1,39 @@
+{% extends "base.html" %}{% import "_m.html" as m %}{% set L = s.label_names %}
+{% block title %}{{ s.matter.matter_id }} - Follow-Up Ledger{% endblock %}
+{% block body %}
+<div class="matter-head"><div><h1 style="margin:0">{{ s.matter.matter_id }}: {{ s.matter.client_name }} <span class="muted small">incident {{ s.matter.incident_date }} &middot; {{ s.matter.description }}</span></h1>
+<div class="counts"><span>{{ s.counts.candidate }} awaiting review</span><span>{{ s.counts.unassigned }} unassigned</span><span>{{ s.counts.open }} open</span><span>{{ s.counts.overdue }} overdue</span><span>{{ s.counts.due_soon }} due soon</span><span>{{ s.counts.escalated }} with attorney</span><span>{{ s.counts.conflicting }} conflicts</span></div></div>
+<div class="tools">{% if me.role in ('paralegal','intake') %}<a class="btn" href="#submit">Submit document</a><a class="btn secondary" href="/matters/{{ s.matter.matter_id }}/items/new">Register item</a>{% endif %}
+<a class="btn secondary" href="/matters/{{ s.matter.matter_id }}/summary?format=csv">Export summary (CSV)</a><a class="btn secondary" href="/matters/{{ s.matter.matter_id }}/summary?format=html">View summary</a><a class="btn secondary" href="/audit?matter={{ s.matter.matter_id }}">History</a></div></div>
+<div class="five">
+<section class="card q" id="q1"><h2><span class="n">1</span>What is missing or uncertain?</h2><div class="body"><ul>
+{% for r in s.q1_missing_or_uncertain %}<li><a href="/items/{{ r.item_id }}">{{ r.subject }}</a> {{ m.flags(r) }}<div class="sub">{{ r.trigger_type }} &middot; {{ r.counterparty }} &middot; {{ m.state(r.state) }} {{ m.label(r.provenance_label, L) }}</div></li>
+{% else %}<li class="muted">Nothing confirmed as missing or uncertain.</li>{% endfor %}</ul>
+{% if s.counts.candidate %}<div class="section-label">Not confirmed</div><div class="small">{{ s.counts.candidate }} AI-proposed candidate(s) await staff review (question 5). They are not part of this list until a person confirms them.</div>{% endif %}</div></section>
+<section class="card q" id="q2"><h2><span class="n">2</span>Who owns the next action?</h2><div class="body"><ul>
+{% for r in s.q2_owner %}<li><b>{% if r.state == 'ESCALATED' %}Attorney queue{% elif r.owner_name %}{{ r.owner_name }}{% else %}<span class="due-overdue">Unassigned</span>{% endif %}</b>{% if r.orphaned %} {{ m.flags(r) }}{% endif %}<div class="sub"><a href="/items/{{ r.item_id }}">{{ r.subject }}</a></div></li>
+{% else %}<li class="muted">No active items.</li>{% endfor %}</ul></div></section>
+<section class="card q" id="q3"><h2><span class="n">3</span>When is it due?</h2><div class="body"><div class="notice">Operational dates only. Statutes of limitation and court deadlines are not tracked here.</div><ul>
+{% for r in s.q3_due %}<li>{{ m.due(r) }}<div class="sub"><a href="/items/{{ r.item_id }}">{{ r.subject }}</a>{% if r.due_basis %} &middot; basis: {{ r.due_basis }}{% endif %}</div></li>
+{% else %}<li class="muted">No active items.</li>{% endfor %}</ul></div></section>
+<section class="card q wide" id="q4"><h2><span class="n">4</span>What evidence supports each status?</h2><div class="body"><ul>
+{% for r in s.q4_evidence %}<li>{{ m.state(r.state) }} {{ m.label(r.provenance_label, L) }} <a href="/items/{{ r.item_id }}">{{ r.subject }}</a><div class="sub">Source: {{ m.src(r) }} &middot; last change {{ r.updated_by_name or r.updated_by }} {{ r.updated_at[:16] }}</div></li>
+{% else %}<li class="muted">No active items.</li>{% endfor %}</ul></div></section>
+<section class="card q wide" id="q5"><h2><span class="n">5</span>What awaits staff or attorney review?</h2><div class="body">
+<div class="section-label">Staff review: AI candidates (not confirmed)</div><ul>{% for r in s.q5_review.staff_review %}<li>{{ m.state(r.state) }} {{ m.label(r.provenance_label, L) }} <a href="/items/{{ r.item_id }}">{{ r.subject }}</a> {{ m.flags(r) }}<div class="sub">{{ r.trigger_type }} &middot; {{ m.src(r) }} &middot; {{ r.model_version }} / {{ r.prompt_version }}</div></li>{% else %}<li class="muted">None</li>{% endfor %}</ul>
+<div class="section-label">Attorney review</div><ul>{% for r in s.q5_review.attorney_review %}<li>{{ m.state(r.state) }} <a href="/items/{{ r.item_id }}">{{ r.subject }}</a><div class="sub">{{ r.escalation_condition or 'flagged by staff' }}</div></li>{% else %}<li class="muted">None</li>{% endfor %}</ul>
+{% if s.q5_review.rereview %}<div class="section-label">Needs re-review</div><ul>{% for r in s.q5_review.rereview %}<li><a href="/items/{{ r.item_id }}">{{ r.subject }}</a></li>{% endfor %}</ul>{% endif %}
+</div></section>
+</div>
+<div class="grid cols-2" style="margin-top:14px">
+{% if me.role in ('paralegal','intake') %}<div class="card" id="submit"><h2>Submit an arriving document</h2>
+<form method="post" action="/matters/{{ s.matter.matter_id }}/documents" enctype="multipart/form-data"><input type="hidden" name="csrf" value="{{ csrf }}">
+<div class="row"><div><label>File (PDF or text, up to 20 pages)</label><input type="file" name="file" accept=".pdf,.txt" required></div>
+<div><label>Kind</label><select name="kind">{% for k in DOC_KINDS %}<option>{{ k }}</option>{% endfor %}</select></div>
+<div><label>Received</label><input type="date" name="received_date" value="{{ s.today }}"></div></div>
+<p class="small muted">The document is stored first. Candidates appear in the review queue; nothing is confirmed until you act.</p><button class="btn">Submit</button></form></div>{% endif %}
+<div class="card"><h2>Documents on this matter</h2><table><tr><th>File</th><th>Kind</th><th>Received</th><th>Text</th><th>Processing</th></tr>
+{% for d in docs %}<tr><td><a href="/documents/{{ d.document_id }}/pages/1">{{ d.filename }}</a></td><td>{{ d.kind }}</td><td>{{ d.received_date }}</td><td class="small">{{ d.page_count }} p, {{ d.text_method }}</td><td>{% if d.run_id %}<a href="/runs/{{ d.run_id }}">{{ d.run_status }}</a>{% else %}<span class="muted">registered by hand</span>{% endif %}</td></tr>{% endfor %}</table></div>
+</div>
+{% if s.closed %}<div class="card" style="margin-top:14px"><h2>Closed and rejected</h2><table>{% for r in s.closed %}<tr><td>{{ m.state(r.state) }}</td><td><a href="/items/{{ r.item_id }}">{{ r.subject }}</a></td><td class="small">{{ r.resolution_type or '' }} {{ r.closed_at[:10] if r.closed_at else '' }}</td></tr>{% endfor %}</table></div>{% endif %}
+{% endblock %}

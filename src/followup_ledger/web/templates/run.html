@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% import "_m.html" as m %}
+{% block head %}{% if run.status in ('RECEIVED','EXTRACTING') %}<meta http-equiv="refresh" content="2">{% endif %}{% endblock %}
+{% block body %}<p class="small"><a href="/matters/{{ run.matter_id }}">&larr; {{ run.matter_id }}</a></p>
+<h1>Processing: {{ run.filename }}</h1>
+<div class="card"><div class="kv"><div>Status</div><div><span class="pill st-{{ {'EXTRACTED':'OPEN','FAILED':'ESCALATED','HELD':'UNASSIGNED'}.get(run.status, 'CANDIDATE') }}">{{ run.status }}</span></div>
+{% if run.failure_reason %}<div>Reason</div><div><b>{{ run.failure_reason }}</b></div>{% endif %}
+<div>Document</div><div><a href="/documents/{{ run.document_id }}/pages/1">{{ run.filename }}</a> ({{ run.page_count }} pages, text by {{ run.text_method }})</div>
+<div>Release</div><div>{{ run.release_id or '-' }} {{ run.model_version or '' }} {{ run.prompt_version or '' }}</div>
+<div>Proposed / dropped / created</div><div>{{ run.proposed_count }} / {{ run.dropped_count }} (no matching source passage) / {{ run.created_count }}</div>
+<div>Times</div><div class="small">created {{ run.created_at[:19] }}{% if run.started_at %}, started {{ run.started_at[:19] }}{% endif %}{% if run.finished_at %}, finished {{ run.finished_at[:19] }}{% endif %}</div></div>
+{% if run.status in ('RECEIVED','EXTRACTING') %}<p class="small muted">This page refreshes every 2 seconds. You can keep working elsewhere.</p>{% endif %}
+{% if run.status in ('FAILED','HELD') %}<p>{% if run.status == 'HELD' %}Extraction is paused pending administrator approval of a release.{% endif %} You can retry, or register items by hand with this document as the source.</p>
+<form method="post" action="/runs/{{ run.run_id }}/retry" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn">Retry extraction</button></form>
+<a class="btn secondary" href="/matters/{{ run.matter_id }}/items/new?document_id={{ run.document_id }}">Register by hand</a>{% endif %}</div>
+{% if items %}<div class="card" style="margin-top:12px"><h2>Candidates from this run (not confirmed)</h2><table><tr><th>State</th><th>Subject</th><th>Trigger</th><th>Source</th><th>Flags</th></tr>
+{% for r in items %}<tr><td>{{ m.state(r.state) }}</td><td><a href="/items/{{ r.item_id }}">{{ r.subject }}</a></td><td>{{ r.trigger_type }}</td><td class="small">{{ m.src(r) }}</td><td>{{ m.flags(r) }}</td></tr>{% endfor %}</table></div>{% endif %}
+{% endblock %}

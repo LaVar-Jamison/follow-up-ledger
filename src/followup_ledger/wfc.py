@@ -10,7 +10,7 @@ from __future__ import annotations
 import json
 
 from . import acc, aud, cfg
-from .chk import CheckResult, find_duplicates, escalation_match
+from .chk import CheckResult, escalation_match, find_duplicates
 from .core import SYSTEM, Actor, Ledger, dumps, new_id
 from .db import LABELS, TRIGGERS
 from .errors import Forbidden, GuardViolation, Invalid, NotFound, StaleVersion

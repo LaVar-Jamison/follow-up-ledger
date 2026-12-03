@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% import "_m.html" as m %}
+{% block body %}
+<h1>Matters you are authorized for</h1>
+<div class="grid cols-2">
+<div class="card"><table><tr><th>Matter</th><th>Client</th><th>Candidates</th><th>Unassigned</th><th>Open</th><th>Overdue</th><th>Escalated</th></tr>
+{% for x in matters %}<tr><td><a href="/matters/{{ x.matter_id }}">{{ x.matter_id }}</a></td><td>{{ x.client_name }}<div class="muted small">{{ x.description }}</div></td>
+<td>{{ x.counts.candidate }}</td><td>{{ x.counts.unassigned }}</td><td>{{ x.counts.open }}</td><td class="{{ 'due-overdue' if x.counts.overdue }}">{{ x.counts.overdue }}</td><td>{{ x.counts.escalated }}</td></tr>
+{% else %}<tr><td colspan="7" class="muted">No matters. Access is granted per matter by the administrator.</td></tr>{% endfor %}</table></div>
+<div class="grid">
+<div class="card"><h2>Queues</h2><table>{% for k, title in queue_names.items() %}<tr><td><a href="/queues/{{ k }}">{{ title }}</a></td><td style="text-align:right">{{ queues[k] }}</td></tr>{% endfor %}</table></div>
+<div class="card"><h2>My follow-ups</h2>
+<div class="section-label">Overdue</div>{% for r in mine.overdue %}<div><a href="/items/{{ r.item_id }}">{{ r.subject }}</a> <span class="due-overdue">{{ r.due_date }}</span> <span class="muted small">{{ r.matter_id }}</span></div>{% else %}<div class="muted small">None</div>{% endfor %}
+<div class="section-label">Due within {{ mine.lead_time_days }} days</div>{% for r in mine.due_soon %}<div><a href="/items/{{ r.item_id }}">{{ r.subject }}</a> <span class="due-due_soon">{{ r.due_date }}</span> <span class="muted small">{{ r.matter_id }}</span></div>{% else %}<div class="muted small">None</div>{% endfor %}
+<p class="notice">{{ notice }}</p></div></div></div>
+{% endblock %}

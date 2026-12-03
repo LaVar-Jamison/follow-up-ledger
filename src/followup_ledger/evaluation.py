@@ -20,7 +20,7 @@ from pathlib import Path
 
 from . import chk, intake
 from .core import Ledger
-from .ext import parse_output, OUTPUT_SCHEMA
+from .ext import OUTPUT_SCHEMA, parse_output
 from .providers import ExtractionRequest, ProviderError
 from .settings import Settings
 

@@ -15,7 +15,6 @@ Every failure ends in a named, visible run state (CT-11):
 from __future__ import annotations
 
 import json
-import re
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, ValidationError, model_validator
@@ -191,4 +190,3 @@ def request_log(ledger: Ledger, run_id: str | None = None) -> list[dict]:
         return [dict(r) for r in conn.execute(q, (run_id,) if run_id else ())]
 
 
-_ = re  # re kept for future passage normalization helpers

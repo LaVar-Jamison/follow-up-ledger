@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block body %}<div class="card"><h1>{{ error.status }}: {{ 'Not allowed' if error.status == 403 else 'Request refused' }}</h1>
+<p>{{ error.reason }}</p><p><a href="/">Back to matters</a></p></div>{% endblock %}

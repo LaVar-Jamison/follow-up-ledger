@@ -12,7 +12,7 @@ import csv
 import html
 import io
 
-from . import acc, aud, cfg, dlm, que
+from . import aud, cfg, dlm, que
 from .core import Actor, Ledger
 from .errors import LedgerError
 
@@ -99,4 +99,3 @@ def build(ledger: Ledger, actor: Actor, matter_id: str, fmt: str = "csv", closed
     return "<!doctype html><meta charset=utf-8><title>Summary</title>" + "".join(parts), "text/html"
 
 
-_ = acc

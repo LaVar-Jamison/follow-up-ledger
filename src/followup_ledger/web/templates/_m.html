@@ -1,0 +1,9 @@
+{% macro state(s) %}<span class="pill st-{{ s }}">{{ s }}</span>{% endmacro %}
+{% macro label(l, names) %}<span class="pill lb lb-{{ l }}" title="Provenance label">{{ (names or {}).get(l, l) }}</span>{% endmacro %}
+{% macro flags(r) %}{% if r.escalation_match %}<span class="pill flag" title="{{ r.escalation_condition }}">escalation match</span>{% endif %}
+{% if r.wrong_matter_hold %}<span class="pill flag">wrong-matter hold</span>{% endif %}
+{% if r.needs_rereview %}<span class="pill flag soft">needs re-review</span>{% endif %}
+{% if r.duplicate_candidate %}<span class="pill flag soft">possible duplicate</span>{% endif %}
+{% if r.orphaned %}<span class="pill flag soft">orphaned</span>{% endif %}{% endmacro %}
+{% macro src(r) %}{% if r.src_document_id %}<a href="/documents/{{ r.src_document_id }}/pages/{{ r.src_page or 1 }}{% if r.src_line_start %}?hl={{ r.src_line_start }}-{{ r.src_line_end or r.src_line_start }}{% endif %}" title="Open the source">{{ r.source_label }}</a>{% else %}<span title="Source communication">{{ r.source_label }}</span>{% endif %}{% endmacro %}
+{% macro due(r) %}{% if r.due_date %}<span class="due-{{ r.due_status }}">{{ r.due_date }}</span>{% if r.due_status == 'overdue' %} <span class="pill st-ESCALATED">overdue</span>{% elif r.due_status == 'due_soon' %} <span class="pill st-CANDIDATE">due soon</span>{% endif %} <span class="muted small">(operational)</span>{% else %}<span class="muted">no due date</span>{% endif %}{% endmacro %}

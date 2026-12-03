@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block body %}
+<p class="small"><a href="/matters/{{ p.matter_id }}">&larr; {{ p.matter_id }}</a></p>
+<h1>{{ p.filename }} <span class="muted small">page {{ p.page }} of {{ p.page_count }} &middot; {{ p.kind }} &middot; received {{ p.received_date }} &middot; text by {{ p.text_method }}</span></h1>
+<p class="small mono">SHA-256 {{ p.sha256 }}</p>
+<div class="source">{% for line in p.lines %}<div class="ln {% if lo and lo <= loop.index <= hi %}hl{% endif %}"><span class="no">{{ loop.index }}</span><pre>{{ line }}</pre></div>{% else %}<div class="ln"><pre class="muted">No readable text on this page.</pre></div>{% endfor %}</div>
+<p class="small">{% if p.page > 1 %}<a href="/documents/{{ p.document_id }}/pages/{{ p.page - 1 }}">previous page</a> {% endif %}{% if p.page < p.page_count %}<a href="/documents/{{ p.document_id }}/pages/{{ p.page + 1 }}">next page</a>{% endif %}</p>
+{% endblock %}

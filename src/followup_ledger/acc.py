@@ -44,13 +44,16 @@ def actor_for(ledger: Ledger, user_id: str) -> Actor:
 
 def login(ledger: Ledger, user_id: str, password: str) -> tuple[str, str]:
     """Returns (session token, csrf token). Logs both outcomes."""
-    with ledger.tx() as conn:
+    with ledger.read() as conn:
         row = conn.execute("SELECT * FROM user WHERE user_id=?", (user_id,)).fetchone()
-        ok = bool(row and row["active"] and verify_password(password, row["password_hash"]))
-        who = Actor(actor_id=user_id or "anonymous", role="unknown")
-        aud.append(ledger, who, "login_success" if ok else "login_failure", object_ref=f"user:{user_id}")
-        if not ok:
-            raise Forbidden("Sign-in failed.")
+    ok = bool(row and row["active"] and verify_password(password, row["password_hash"]))
+    who = Actor(actor_id=(user_id or "anonymous")[:64], role="unknown")
+    if not ok:
+        with ledger.tx():  # recorded in its own transaction so the refusal does not roll it back
+            aud.append(ledger, who, "login_failure", object_ref=f"user:{user_id[:64]}")
+        raise Forbidden("Sign-in failed.")
+    with ledger.tx() as conn:
+        aud.append(ledger, who, "login_success", object_ref=f"user:{user_id}")
         token, csrf = secrets.token_urlsafe(32), secrets.token_urlsafe(24)
         now = datetime.now(timezone.utc)
         conn.execute("INSERT INTO session VALUES (?,?,?,?,?)",

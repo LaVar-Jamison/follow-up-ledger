@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block body %}<h1>Audit history {% if item %}for item {{ item }}{% elif matter %}for matter {{ matter }}{% else %}(all){% endif %}</h1>
+<p class="small">Append-only. Sequence check: {{ integrity.events }} events, {{ 'no gaps' if not integrity.gaps else 'GAPS ' ~ integrity.gaps }}, {{ integrity.missing_actor_or_time }} without actor or time.</p>
+<div class="card"><table><tr><th>#</th><th>When</th><th>Actor</th><th>Event</th><th>Object</th><th>Before</th><th>After</th><th>Model / prompt</th></tr>
+{% for e in events %}<tr><td>{{ e.seq }}</td><td class="small">{{ e.at[:19] }}</td><td class="small">{{ e.actor_type }}: {{ e.actor_id }}</td><td class="small">{{ e.event_type }}</td><td class="mono">{{ e.object_ref or '' }}</td><td class="mono">{{ e.before|tojson if e.before else '' }}</td><td class="mono">{{ e.after|tojson if e.after else '' }}</td><td class="small">{{ e.model_version or '' }} {{ e.prompt_version or '' }}</td></tr>{% endfor %}</table></div>
+{% endblock %}

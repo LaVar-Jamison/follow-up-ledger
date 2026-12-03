@@ -40,9 +40,12 @@ markers = ["perf: timing tests for NFR-01 and NFR-02 (slower)"]
 addopts = "-q"
 
 [tool.ruff]
-line-length = 130
+line-length = 140
 target-version = "py311"
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B"]
-ignore = ["E731"]
+ignore = ["E731", "B023", "B905", "B007"]  # closures are invoked immediately; zip lengths are equal by construction
+
+[tool.ruff.lint.isort]
+known-first-party = ["followup_ledger", "conftest"]

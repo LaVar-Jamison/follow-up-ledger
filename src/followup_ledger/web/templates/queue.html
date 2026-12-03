@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% import "_m.html" as m %}{% block body %}
+<h1>{{ title }}</h1>
+<div class="card"><table><tr><th>State</th><th>Label</th><th>Item</th><th>Matter</th><th>Owner</th><th>Due</th><th>Source</th><th>Flags</th></tr>
+{% for r in rows %}<tr><td>{{ m.state(r.state) }}</td><td>{{ m.label(r.provenance_label, labels) }}</td><td><a href="/items/{{ r.item_id }}">{{ r.subject }}</a><div class="muted small">{{ r.trigger_type }} &middot; {{ r.counterparty }}</div></td>
+<td><a href="/matters/{{ r.matter_id }}">{{ r.matter_id }}</a></td><td>{{ r.owner_name or ('Attorney' if r.state == 'ESCALATED' else 'Unassigned') }}</td><td>{{ m.due(r) }}</td><td class="small">{{ m.src(r) }}</td><td>{{ m.flags(r) }}</td></tr>
+{% else %}<tr><td colspan="8" class="muted">Nothing here.</td></tr>{% endfor %}</table></div>
+{% if name in ('due_soon','overdue') %}<p class="notice">{{ notice }}</p>{% endif %}
+{% endblock %}

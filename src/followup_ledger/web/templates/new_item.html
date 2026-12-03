@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block body %}
+<p class="small"><a href="/matters/{{ matter_id }}">&larr; {{ matter_id }}</a></p><h1>Register a follow-up item by hand</h1>
+<div class="card"><form method="post" action="/matters/{{ matter_id }}/items"><input type="hidden" name="csrf" value="{{ csrf }}">
+<div class="row"><div><label>Trigger</label><select name="trigger_type">{% for t in TRIGGERS if t != 'conflicting' %}<option>{{ t }}</option>{% endfor %}</select></div>
+<div><label>Counterparty</label><input type="text" name="counterparty"></div></div>
+<label>Subject (required)</label><input type="text" name="subject" required>
+<h3>Source reference (required)</h3>
+<div class="row"><div><label>Document</label><select name="src_document_id"><option value="">(a communication, not a document)</option>{% for d in docs %}<option value="{{ d.document_id }}" {% if d.document_id == document_id %}selected{% endif %}>{{ d.filename }} ({{ d.received_date }})</option>{% endfor %}</select></div>
+<div><label>Page</label><input type="text" name="src_page"></div><div><label>Lines from</label><input type="text" name="src_line_start"></div><div><label>to</label><input type="text" name="src_line_end"></div></div>
+<div class="row"><div><label>Or communication (call, email, letter)</label><input type="text" name="src_communication" placeholder="Phone call with records desk"></div><div><label>Source date</label><input type="date" name="src_date" value="{{ today }}"></div></div>
+<label>Passage or note</label><input type="text" name="src_passage">
+<label>Provenance label</label><select name="provenance_label"><option value="client_allegation">Client allegation</option><option value="verified">Verified against source</option>{% if me.role == 'attorney' %}<option value="attorney_conclusion">Attorney conclusion</option>{% endif %}</select>
+<h3>Ownership (optional; without all three the item is UNASSIGNED)</h3>
+<div class="row"><div><label>Owner</label><select name="owner_id"><option value="">(unassigned)</option>{% for u in users %}<option value="{{ u.user_id }}">{{ u.name }} ({{ u.role }})</option>{% endfor %}</select></div>
+<div><label>Due date (operational)</label><input type="date" name="due_date"></div><div><label>Due-date basis</label><input type="text" name="due_basis"></div></div>
+<p class="notice">{{ notice }}</p><button class="btn">Register</button></form></div>
+{% endblock %}
