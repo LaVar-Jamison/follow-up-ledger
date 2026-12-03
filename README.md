@@ -256,3 +256,4 @@ Released under the [MIT License](LICENSE).
 
 **Author:** LaVar J. Jamison Jr. (jamisonl2023@fau.edu), Computer Engineering, Florida Atlantic University.
 **Repository:** https://github.com/OWNER/follow-up-ledger
+**Solution Design Report:** [docs/Final-Solution-Design-Report.pdf](docs/Final-Solution-Design-Report.pdf)
