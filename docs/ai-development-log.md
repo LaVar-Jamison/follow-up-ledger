@@ -18,14 +18,21 @@ rejected, and how each piece was verified. The commit history shows the same inc
 
 ## Defects found by verification and corrected
 
+Seven defects in the product were found by verification and fixed. The same seven are listed in Section 5.2 of the
+Solution Design Report.
+
 | # | Defect | Found by | Correction |
 |---|---|---|---|
 | 1 | Refusing a below-threshold release also rolled back the audit event recording the refusal | Scenario S6 check "change record is audited" failed | Refusal written in its own transaction before raising (CH-16) |
-| 2 | Failed sign-ins were not logged, for the same reason | `test_bad_password_refused_and_logged` failed | Same pattern fix; then every `aud.append` followed by `raise` was scanned (none left in a shared transaction) |
+| 2 | Failed sign-ins were not logged, for the same reason | `test_bad_password_refused_and_logged` failed | Same fix; every `aud.append` followed by `raise` was then checked |
 | 3 | A one-line passage was reported as spanning lines 3-10 | Reviewing screenshot 05 | Line locator searches the smallest window first; regression test added |
-| 4 | Item source link showed the document id instead of the file name | Reviewing screenshot 05 | `item_detail` joins the file name |
-| 5 | A guard test submitted to a matter the paralegal is not authorized for | Test run (the access control was right; the test was wrong) | Test uses the authorized paralegal |
-| 6 | Python 3.12-only nested quotes in an f-string would break the declared 3.11 support | Code review | Rewritten |
+| 4 | Item source links showed the document id instead of the file name | Reviewing screenshot 05 | `item_detail` returns the file name |
+| 5 | Python 3.12-only syntax (nested quotes in an f-string) would break the declared Python 3.11 support | Code review | Rewritten |
+| 6 | Page styles written inline were silently blocked by the Content-Security-Policy | Reviewing the demo video | Styles moved to the stylesheet; `test_templates_have_no_inline_style_attributes` added |
+| 7 | A refused release approval was shown in a green success banner | Reviewing the demo video | Shown as a red error instead |
+
+One further problem was in a test, not the product: a guard test submitted a document to a matter the paralegal is
+not authorized for. Access control behaved correctly; the test was corrected to use the authorized paralegal.
 
 ## Generated suggestions that were rejected or revised
 
