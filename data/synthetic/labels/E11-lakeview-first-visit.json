@@ -1,0 +1,22 @@
+{
+  "document": "eval/E11-lakeview-first-visit.txt",
+  "split": "dev",
+  "matter_id": "M-1005",
+  "kind": "medical_record",
+  "expected_items": [
+    {
+      "trigger_type": "missing",
+      "passage_contains": "itemized billing for all visits is not yet available"
+    }
+  ],
+  "expected_conflicts": [
+    {
+      "fact_type": "date",
+      "subject_key": "first_visit_date@lakeview-chiropractic"
+    }
+  ],
+  "expected_supersedes": [],
+  "expected_duplicates": [],
+  "expected_wrong_matter": false,
+  "expected_escalations": 0
+}

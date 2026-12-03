@@ -1,0 +1,17 @@
+{
+  "document": "eval/E12-palm-shores-crash-report.txt",
+  "split": "dev",
+  "matter_id": "M-1001",
+  "kind": "correspondence",
+  "expected_items": [
+    {
+      "trigger_type": "missing",
+      "passage_contains": "supplemental narrative has not been released"
+    }
+  ],
+  "expected_conflicts": [],
+  "expected_supersedes": [],
+  "expected_duplicates": [],
+  "expected_wrong_matter": false,
+  "expected_escalations": 0
+}

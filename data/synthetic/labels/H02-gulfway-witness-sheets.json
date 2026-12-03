@@ -1,0 +1,17 @@
+{
+  "document": "eval/H02-gulfway-witness-sheets.txt",
+  "split": "holdout",
+  "matter_id": "M-1002",
+  "kind": "correspondence",
+  "expected_items": [
+    {
+      "trigger_type": "incomplete",
+      "passage_contains": "no reply has come back yet"
+    }
+  ],
+  "expected_conflicts": [],
+  "expected_supersedes": [],
+  "expected_duplicates": [],
+  "expected_wrong_matter": false,
+  "expected_escalations": 0
+}

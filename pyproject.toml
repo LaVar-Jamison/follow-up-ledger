@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "follow-up-ledger"
+version = "1.0.0"
+description = "A sourced follow-up register for a personal-injury law office: AI proposes candidates, people decide. CEN 4010 Final Project prototype (synthetic data only)."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "LaVar J. Jamison Jr.", email = "jamisonl2023@fau.edu" }]
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.110",
+  "uvicorn>=0.29",
+  "jinja2>=3.1",
+  "python-multipart>=0.0.9",
+  "httpx>=0.27",
+  "pydantic>=2.6",
+  "pypdf>=4.0",
+  "pypdfium2>=4.0",
+  "pillow>=10.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.4", "playwright>=1.40"]
+
+[project.scripts]
+ledger = "followup_ledger.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+followup_ledger = ["web/templates/*.html", "web/static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["perf: timing tests for NFR-01 and NFR-02 (slower)"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 130
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B"]
+ignore = ["E731"]

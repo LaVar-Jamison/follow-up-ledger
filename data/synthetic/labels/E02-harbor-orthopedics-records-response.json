@@ -1,0 +1,26 @@
+{
+  "document": "eval/E02-harbor-orthopedics-records-response.txt",
+  "split": "dev",
+  "matter_id": "M-1001",
+  "kind": "correspondence",
+  "expected_items": [
+    {
+      "trigger_type": "incomplete",
+      "passage_contains": "are not included in this release"
+    },
+    {
+      "trigger_type": "missing",
+      "passage_contains": "billing records are still pending"
+    }
+  ],
+  "expected_conflicts": [],
+  "expected_supersedes": [],
+  "expected_duplicates": [
+    {
+      "trigger_type": "missing",
+      "existing_subject": "Billing records request"
+    }
+  ],
+  "expected_wrong_matter": false,
+  "expected_escalations": 0
+}

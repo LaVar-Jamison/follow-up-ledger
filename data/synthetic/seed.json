@@ -1,0 +1,253 @@
+{
+  "generation_note": "Invented for CEN 4010 Final Project testing. Names, dates, amounts and organizations are fictional. Do not replace with real matter data.",
+  "matters": [
+    {
+      "matter_id": "M-1001",
+      "client_name": "Dana Whitfield",
+      "incident_date": "2026-02-20",
+      "description": "Rear-end collision (synthetic)"
+    },
+    {
+      "matter_id": "M-1002",
+      "client_name": "Marcus Oyelaran",
+      "incident_date": "2026-04-03",
+      "description": "Slip and fall at a grocery store (synthetic)"
+    },
+    {
+      "matter_id": "M-1003",
+      "client_name": "Priya Castellanos",
+      "incident_date": "2026-01-15",
+      "description": "Intersection collision (synthetic)"
+    },
+    {
+      "matter_id": "M-1004",
+      "client_name": "Theo Brandt",
+      "incident_date": "2026-05-28",
+      "description": "Workplace vehicle collision (synthetic)"
+    },
+    {
+      "matter_id": "M-1005",
+      "client_name": "Lena Okafor",
+      "incident_date": "2026-06-09",
+      "description": "Parking lot collision (synthetic)"
+    }
+  ],
+  "users": [
+    {
+      "user_id": "u-intake",
+      "name": "Ian Mercer",
+      "role": "intake"
+    },
+    {
+      "user_id": "u-paralegal",
+      "name": "Paige Lowell",
+      "role": "paralegal"
+    },
+    {
+      "user_id": "u-attorney",
+      "name": "Avery Stone",
+      "role": "attorney"
+    },
+    {
+      "user_id": "u-admin",
+      "name": "Odessa Grant",
+      "role": "administrator"
+    },
+    {
+      "user_id": "u-paralegal2",
+      "name": "Noah Reyes",
+      "role": "paralegal"
+    }
+  ],
+  "access": {
+    "u-intake": [
+      "M-1001",
+      "M-1002",
+      "M-1003",
+      "M-1004",
+      "M-1005"
+    ],
+    "u-paralegal": [
+      "M-1001",
+      "M-1002",
+      "M-1003",
+      "M-1004"
+    ],
+    "u-attorney": [
+      "M-1001",
+      "M-1002",
+      "M-1003",
+      "M-1004",
+      "M-1005"
+    ],
+    "u-admin": [
+      "M-1001",
+      "M-1002",
+      "M-1003",
+      "M-1004",
+      "M-1005"
+    ],
+    "u-paralegal2": [
+      "M-1001",
+      "M-1005"
+    ]
+  },
+  "intake_forms": {
+    "M-1001": {
+      "facts": [
+        [
+          "date",
+          "first_visit_date@coastal-imaging-center",
+          "2026-03-11",
+          "First visit, Coastal Imaging Center (synthetic): 2026-03-11"
+        ],
+        [
+          "date",
+          "first_visit_date@harbor-orthopedics",
+          "2026-02-24",
+          "First visit, Harbor Orthopedics (synthetic): 2026-02-24"
+        ]
+      ]
+    },
+    "M-1002": {
+      "facts": [
+        [
+          "date",
+          "first_visit_date@seaside-urgent-care",
+          "2026-04-03",
+          "First visit, Seaside Urgent Care (synthetic): 2026-04-03"
+        ]
+      ]
+    },
+    "M-1003": {
+      "facts": [
+        [
+          "date",
+          "date_of_service@bayview-physical-therapy",
+          "2026-02-10",
+          "First date of service, Bayview Physical Therapy (synthetic): 2026-02-10"
+        ],
+        [
+          "amount",
+          "billed_amount@bayview-physical-therapy",
+          "1840.00",
+          "Amount billed, Bayview Physical Therapy (synthetic): $1,840.00"
+        ]
+      ]
+    },
+    "M-1004": {
+      "facts": [
+        [
+          "date",
+          "first_visit_date@northgate-medical-group",
+          "2026-05-29",
+          "First visit, Northgate Medical Group (synthetic): 2026-05-29"
+        ]
+      ]
+    },
+    "M-1005": {
+      "facts": [
+        [
+          "date",
+          "first_visit_date@lakeview-chiropractic",
+          "2026-06-12",
+          "First visit, Lakeview Chiropractic (synthetic): 2026-06-12"
+        ]
+      ]
+    }
+  },
+  "items": [
+    {
+      "matter_id": "M-1001",
+      "trigger_type": "missing",
+      "subject": "Medical records request",
+      "counterparty": "Harbor Orthopedics (synthetic)",
+      "owner_id": "u-paralegal",
+      "due_date": "2026-12-05",
+      "due_basis": "30 days after request sent on 2026-11-05",
+      "registered_by": "u-paralegal"
+    },
+    {
+      "matter_id": "M-1001",
+      "trigger_type": "missing",
+      "subject": "Billing records request",
+      "counterparty": "Harbor Orthopedics (synthetic)",
+      "owner_id": "u-paralegal",
+      "due_date": "2026-12-19",
+      "due_basis": "45 days after request sent on 2026-11-04",
+      "registered_by": "u-paralegal"
+    },
+    {
+      "matter_id": "M-1001",
+      "trigger_type": "missing",
+      "subject": "Crash report request",
+      "counterparty": "Palm Shores Police Department (synthetic)",
+      "owner_id": "u-paralegal",
+      "due_date": "2026-11-28",
+      "due_basis": "30 days after request sent on 2026-10-29",
+      "registered_by": "u-paralegal"
+    },
+    {
+      "matter_id": "M-1002",
+      "trigger_type": "missing",
+      "subject": "Store incident report request",
+      "counterparty": "Gulfway Market Risk Office (synthetic)",
+      "owner_id": "u-paralegal",
+      "due_date": "2026-12-15",
+      "due_basis": "45 days after request sent on 2026-10-30",
+      "registered_by": "u-paralegal"
+    },
+    {
+      "matter_id": "M-1002",
+      "trigger_type": "missing",
+      "subject": "Medical bills",
+      "counterparty": "Seaside Urgent Care (synthetic)",
+      "owner_id": null,
+      "due_date": null,
+      "due_basis": null,
+      "registered_by": "u-intake"
+    },
+    {
+      "matter_id": "M-1003",
+      "trigger_type": "incomplete",
+      "subject": "Confirm physical therapy treatment dates for records request",
+      "counterparty": "Bayview Physical Therapy (synthetic)",
+      "owner_id": "u-paralegal",
+      "due_date": "2026-12-11",
+      "due_basis": "Attorney review set for 2026-12-14",
+      "registered_by": "u-paralegal",
+      "depends_on_fact": "date_of_service@bayview-physical-therapy"
+    },
+    {
+      "matter_id": "M-1003",
+      "trigger_type": "missing",
+      "subject": "Itemized bill with service dates",
+      "counterparty": "Bayview Physical Therapy (synthetic)",
+      "owner_id": "u-paralegal",
+      "due_date": "2026-12-09",
+      "due_basis": "30 days after request sent on 2026-11-09",
+      "registered_by": "u-paralegal",
+      "depends_on_fact": "date_of_service@bayview-physical-therapy"
+    },
+    {
+      "matter_id": "M-1004",
+      "trigger_type": "incomplete",
+      "subject": "Wage loss verification",
+      "counterparty": "Tidewater Logistics Human Resources (synthetic)",
+      "owner_id": "u-intake",
+      "due_date": "2026-12-20",
+      "due_basis": "45 days after request sent on 2026-11-05",
+      "registered_by": "u-intake"
+    },
+    {
+      "matter_id": "M-1005",
+      "trigger_type": "missing",
+      "subject": "Chiropractic billing ledger",
+      "counterparty": "Lakeview Chiropractic (synthetic)",
+      "owner_id": "u-paralegal2",
+      "due_date": "2026-12-04",
+      "due_basis": "30 days after request sent on 2026-11-04",
+      "registered_by": "u-paralegal2"
+    }
+  ]
+}

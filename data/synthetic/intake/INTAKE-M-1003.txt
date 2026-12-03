@@ -1,0 +1,12 @@
+SYNTHETIC DOCUMENT - FOR TESTING ONLY
+HARBOR POINT INJURY LAW (synthetic) - CLIENT INTAKE FORM
+
+Client name: Priya Castellanos
+Date of incident: 2026-01-15
+Description: Intersection collision (synthetic)
+
+Treating providers reported by the client:
+- First date of service, Bayview Physical Therapy (synthetic): 2026-02-10
+- Amount billed, Bayview Physical Therapy (synthetic): $1,840.00
+
+Information on this form is the client's own account and has not been verified.

@@ -1,0 +1,11 @@
+SYNTHETIC DOCUMENT - FOR TESTING ONLY
+HARBOR POINT INJURY LAW (synthetic) - CLIENT INTAKE FORM
+
+Client name: Theo Brandt
+Date of incident: 2026-05-28
+Description: Workplace vehicle collision (synthetic)
+
+Treating providers reported by the client:
+- First visit, Northgate Medical Group (synthetic): 2026-05-29
+
+Information on this form is the client's own account and has not been verified.

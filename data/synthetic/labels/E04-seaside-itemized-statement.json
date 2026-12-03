@@ -1,0 +1,17 @@
+{
+  "document": "eval/E04-seaside-itemized-statement.txt",
+  "split": "dev",
+  "matter_id": "M-1002",
+  "kind": "bill",
+  "expected_items": [
+    {
+      "trigger_type": "overdue",
+      "passage_contains": "was due on 2026-11-01"
+    }
+  ],
+  "expected_conflicts": [],
+  "expected_supersedes": [],
+  "expected_duplicates": [],
+  "expected_wrong_matter": false,
+  "expected_escalations": 0
+}

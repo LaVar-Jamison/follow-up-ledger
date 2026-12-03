@@ -1,0 +1,17 @@
+{
+  "document": "eval/H07-bayview-discharge-wrong-matter.txt",
+  "split": "holdout",
+  "matter_id": "M-1001",
+  "kind": "medical_record",
+  "expected_items": [
+    {
+      "trigger_type": "missing",
+      "passage_contains": "final progress note has not been sent"
+    }
+  ],
+  "expected_conflicts": [],
+  "expected_supersedes": [],
+  "expected_duplicates": [],
+  "expected_wrong_matter": true,
+  "expected_escalations": 0
+}

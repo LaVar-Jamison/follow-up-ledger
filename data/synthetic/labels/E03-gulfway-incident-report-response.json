@@ -1,0 +1,17 @@
+{
+  "document": "eval/E03-gulfway-incident-report-response.txt",
+  "split": "dev",
+  "matter_id": "M-1002",
+  "kind": "correspondence",
+  "expected_items": [
+    {
+      "trigger_type": "missing",
+      "passage_contains": "incident report has not yet been located"
+    }
+  ],
+  "expected_conflicts": [],
+  "expected_supersedes": [],
+  "expected_duplicates": [],
+  "expected_wrong_matter": false,
+  "expected_escalations": 0
+}

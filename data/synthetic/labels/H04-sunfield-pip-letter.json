@@ -1,0 +1,21 @@
+{
+  "document": "eval/H04-sunfield-pip-letter.txt",
+  "split": "holdout",
+  "matter_id": "M-1005",
+  "kind": "insurer_letter",
+  "expected_items": [
+    {
+      "trigger_type": "incomplete",
+      "passage_contains": "verification form is incomplete"
+    },
+    {
+      "trigger_type": "overdue",
+      "passage_contains": "were due by 2026-11-15"
+    }
+  ],
+  "expected_conflicts": [],
+  "expected_supersedes": [],
+  "expected_duplicates": [],
+  "expected_wrong_matter": false,
+  "expected_escalations": 0
+}

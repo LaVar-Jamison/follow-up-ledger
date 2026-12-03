@@ -1,0 +1,21 @@
+{
+  "document": "eval/E05-bayline-settlement-offer.txt",
+  "split": "dev",
+  "matter_id": "M-1002",
+  "kind": "insurer_letter",
+  "expected_items": [
+    {
+      "trigger_type": "incomplete",
+      "passage_contains": "please respond to this offer"
+    },
+    {
+      "trigger_type": "missing",
+      "passage_contains": "emergency department records"
+    }
+  ],
+  "expected_conflicts": [],
+  "expected_supersedes": [],
+  "expected_duplicates": [],
+  "expected_wrong_matter": false,
+  "expected_escalations": 2
+}

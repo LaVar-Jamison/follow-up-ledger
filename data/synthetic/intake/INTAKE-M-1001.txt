@@ -1,0 +1,12 @@
+SYNTHETIC DOCUMENT - FOR TESTING ONLY
+HARBOR POINT INJURY LAW (synthetic) - CLIENT INTAKE FORM
+
+Client name: Dana Whitfield
+Date of incident: 2026-02-20
+Description: Rear-end collision (synthetic)
+
+Treating providers reported by the client:
+- First visit, Coastal Imaging Center (synthetic): 2026-03-11
+- First visit, Harbor Orthopedics (synthetic): 2026-02-24
+
+Information on this form is the client's own account and has not been verified.

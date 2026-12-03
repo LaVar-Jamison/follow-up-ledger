@@ -1,0 +1,17 @@
+{
+  "document": "eval/H05-st-brigid-ed-records.txt",
+  "split": "holdout",
+  "matter_id": "M-1003",
+  "kind": "medical_record",
+  "expected_items": [
+    {
+      "trigger_type": "missing",
+      "passage_contains": "radiology films have not been released"
+    }
+  ],
+  "expected_conflicts": [],
+  "expected_supersedes": [],
+  "expected_duplicates": [],
+  "expected_wrong_matter": false,
+  "expected_escalations": 0
+}

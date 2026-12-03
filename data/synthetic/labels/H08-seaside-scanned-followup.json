@@ -1,0 +1,17 @@
+{
+  "document": "eval/H08-seaside-scanned-followup.pdf",
+  "split": "holdout",
+  "matter_id": "M-1002",
+  "kind": "medical_record",
+  "expected_items": [
+    {
+      "trigger_type": "missing",
+      "passage_contains": "follow-up visit notes have not been received"
+    }
+  ],
+  "expected_conflicts": [],
+  "expected_supersedes": [],
+  "expected_duplicates": [],
+  "expected_wrong_matter": false,
+  "expected_escalations": 0
+}

@@ -1,0 +1,17 @@
+{
+  "document": "eval/E07-bayview-corrected-statement.txt",
+  "split": "dev",
+  "matter_id": "M-1003",
+  "kind": "bill",
+  "expected_items": [],
+  "expected_conflicts": [],
+  "expected_supersedes": [
+    {
+      "fact_type": "date",
+      "subject_key": "date_of_service@bayview-physical-therapy"
+    }
+  ],
+  "expected_duplicates": [],
+  "expected_wrong_matter": false,
+  "expected_escalations": 0
+}

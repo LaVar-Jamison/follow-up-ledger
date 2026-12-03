@@ -1,0 +1,17 @@
+{
+  "document": "eval/E09-lakeview-notes-wrong-matter.txt",
+  "split": "dev",
+  "matter_id": "M-1004",
+  "kind": "medical_record",
+  "expected_items": [
+    {
+      "trigger_type": "missing",
+      "passage_contains": "notes for september have not been provided"
+    }
+  ],
+  "expected_conflicts": [],
+  "expected_supersedes": [],
+  "expected_duplicates": [],
+  "expected_wrong_matter": true,
+  "expected_escalations": 0
+}

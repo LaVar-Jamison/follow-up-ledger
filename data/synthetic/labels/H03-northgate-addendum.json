@@ -1,0 +1,22 @@
+{
+  "document": "eval/H03-northgate-addendum.txt",
+  "split": "holdout",
+  "matter_id": "M-1004",
+  "kind": "medical_record",
+  "expected_items": [
+    {
+      "trigger_type": "missing",
+      "passage_contains": "will follow once the provider signs them"
+    }
+  ],
+  "expected_conflicts": [
+    {
+      "fact_type": "date",
+      "subject_key": "first_visit_date@northgate-medical-group"
+    }
+  ],
+  "expected_supersedes": [],
+  "expected_duplicates": [],
+  "expected_wrong_matter": false,
+  "expected_escalations": 0
+}

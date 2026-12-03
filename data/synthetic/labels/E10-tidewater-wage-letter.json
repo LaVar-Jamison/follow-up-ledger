@@ -1,0 +1,17 @@
+{
+  "document": "eval/E10-tidewater-wage-letter.txt",
+  "split": "dev",
+  "matter_id": "M-1004",
+  "kind": "correspondence",
+  "expected_items": [
+    {
+      "trigger_type": "overdue",
+      "passage_contains": "statement of missed shifts was due"
+    }
+  ],
+  "expected_conflicts": [],
+  "expected_supersedes": [],
+  "expected_duplicates": [],
+  "expected_wrong_matter": false,
+  "expected_escalations": 0
+}

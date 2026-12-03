@@ -1,0 +1,26 @@
+{
+  "document": "eval/E01-coastal-imaging-visit-summary.txt",
+  "split": "dev",
+  "matter_id": "M-1001",
+  "kind": "medical_record",
+  "expected_items": [
+    {
+      "trigger_type": "missing",
+      "passage_contains": "final signed report has not been sent"
+    },
+    {
+      "trigger_type": "incomplete",
+      "passage_contains": "images on disc will be mailed separately"
+    }
+  ],
+  "expected_conflicts": [
+    {
+      "fact_type": "date",
+      "subject_key": "first_visit_date@coastal-imaging-center"
+    }
+  ],
+  "expected_supersedes": [],
+  "expected_duplicates": [],
+  "expected_wrong_matter": false,
+  "expected_escalations": 0
+}

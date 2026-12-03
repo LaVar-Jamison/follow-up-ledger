@@ -1,0 +1,22 @@
+{
+  "document": "eval/E13-seaside-visit-record.txt",
+  "split": "dev",
+  "matter_id": "M-1002",
+  "kind": "medical_record",
+  "expected_items": [
+    {
+      "trigger_type": "missing",
+      "passage_contains": "x-ray results from the visit have not been received"
+    }
+  ],
+  "expected_conflicts": [
+    {
+      "fact_type": "date",
+      "subject_key": "first_visit_date@seaside-urgent-care"
+    }
+  ],
+  "expected_supersedes": [],
+  "expected_duplicates": [],
+  "expected_wrong_matter": false,
+  "expected_escalations": 0
+}

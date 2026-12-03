@@ -1,0 +1,21 @@
+{
+  "document": "eval/E08-northgate-visit-note.txt",
+  "split": "dev",
+  "matter_id": "M-1004",
+  "kind": "medical_record",
+  "expected_items": [
+    {
+      "trigger_type": "incomplete",
+      "passage_contains": "unable to confirm that the appointment"
+    },
+    {
+      "trigger_type": "missing",
+      "passage_contains": "imaging results remain outstanding"
+    }
+  ],
+  "expected_conflicts": [],
+  "expected_supersedes": [],
+  "expected_duplicates": [],
+  "expected_wrong_matter": false,
+  "expected_escalations": 0
+}

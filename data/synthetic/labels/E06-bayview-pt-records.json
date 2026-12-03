@@ -1,0 +1,17 @@
+{
+  "document": "eval/E06-bayview-pt-records.txt",
+  "split": "dev",
+  "matter_id": "M-1003",
+  "kind": "medical_record",
+  "expected_items": [
+    {
+      "trigger_type": "incomplete",
+      "passage_contains": "visits 13 through 18 are not included"
+    }
+  ],
+  "expected_conflicts": [],
+  "expected_supersedes": [],
+  "expected_duplicates": [],
+  "expected_wrong_matter": false,
+  "expected_escalations": 0
+}

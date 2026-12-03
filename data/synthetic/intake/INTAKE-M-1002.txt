@@ -1,0 +1,11 @@
+SYNTHETIC DOCUMENT - FOR TESTING ONLY
+HARBOR POINT INJURY LAW (synthetic) - CLIENT INTAKE FORM
+
+Client name: Marcus Oyelaran
+Date of incident: 2026-04-03
+Description: Slip and fall at a grocery store (synthetic)
+
+Treating providers reported by the client:
+- First visit, Seaside Urgent Care (synthetic): 2026-04-03
+
+Information on this form is the client's own account and has not been verified.
