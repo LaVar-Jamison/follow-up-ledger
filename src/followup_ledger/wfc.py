@@ -680,6 +680,9 @@ def item_detail(ledger: Ledger, item_id: str) -> dict:
         item["identifying"] = json.loads(item["identifying_json"]) if item["identifying_json"] else {}
         m = conn.execute("SELECT client_name, incident_date FROM matter WHERE matter_id=?", (item["matter_id"],)).fetchone()
         item["matter_client_name"], item["matter_incident_date"] = m["client_name"], m["incident_date"]
+        if item["src_document_id"]:
+            item["src_filename"] = conn.execute("SELECT filename FROM source_document WHERE document_id=?",
+                                                (item["src_document_id"],)).fetchone()[0]
     return item
 
 

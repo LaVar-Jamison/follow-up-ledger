@@ -49,3 +49,6 @@ ignore = ["E731", "B023", "B905", "B007"]  # closures are invoked immediately; z
 
 [tool.ruff.lint.isort]
 known-first-party = ["followup_ledger", "conftest"]
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/*" = ["E501"]   # report text and data tables

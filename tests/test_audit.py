@@ -62,3 +62,26 @@ def test_zero_escalated_items_closed_without_attorney_decision(after_scenarios):
         attorney = conn.execute("SELECT COUNT(*) FROM escalation_decision e JOIN user u ON u.user_id=e.decided_by"
                                 " WHERE u.role<>'attorney'").fetchone()[0]
     assert n == 0 and attorney == 0
+
+
+def test_backup_and_restore_drill_keeps_audit_log_intact(after_scenarios, tmp_path):
+    """NFR-14 stand-in: back up the database file, restore it, and confirm nothing in the audit log is lost."""
+    import time
+
+    from followup_ledger.core import Ledger
+    from followup_ledger.settings import Settings
+
+    backup = tmp_path / "backup.db"
+    t = time.perf_counter()
+    dest = sqlite3.connect(backup)
+    after_scenarios.conn.backup(dest)
+    dest.close()
+    restored = Ledger(Settings(db_path=str(backup), today="2026-12-03"))
+    elapsed = time.perf_counter() - t
+    tables = ("audit_event", "item", "fact", "review_action", "source_document", "escalation_decision")
+    with after_scenarios.read() as a, restored.read() as b:
+        for t_ in tables:
+            assert a.execute(f"SELECT COUNT(*) FROM {t_}").fetchone() == b.execute(f"SELECT COUNT(*) FROM {t_}").fetchone()
+        assert a.execute("SELECT MAX(seq) FROM audit_event").fetchone() == b.execute("SELECT MAX(seq) FROM audit_event").fetchone()
+    assert aud.verify_sequence(restored)["ok"] and elapsed < 4 * 3600
+    restored.close()

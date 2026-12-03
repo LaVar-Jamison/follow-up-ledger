@@ -135,3 +135,13 @@ def test_request_log_payload_has_only_permitted_fields(ledger, who, submit):
     sent = json.loads(log[0]["request_json"])
     assert set(sent) == {"matter_ref", "prompt_version", "pages", "output_schema"}
     assert sent["matter_ref"].startswith("MREF-") and "M-1002" not in json.dumps(sent)
+
+
+def test_passage_location_is_the_smallest_window():
+    """Regression: a one-line passage was reported as spanning lines 3-10."""
+    from followup_ledger.chk import grounded, locate_lines
+    text = "a\nb\nFirst visit: 2026-03-14\nc"
+    assert locate_lines("First visit: 2026-03-14", text) == (3, 3)
+    assert locate_lines("b First   visit:", text) == (2, 3)
+    assert grounded("first visit:  2026-03-14", [{"page": 1, "text": text}], 1)
+    assert not grounded("first visit: 2026-03-15", [{"page": 1, "text": text}], 1)

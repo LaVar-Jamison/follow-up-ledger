@@ -1,0 +1,811 @@
+{
+  "provider": "local-rules",
+  "model_version": "local-rules-1.0",
+  "prompt_version": "extract-v1",
+  "escalation_list": {
+    "terms": [
+      "settlement",
+      "offer",
+      "demand",
+      "liability",
+      "valuation",
+      "representation",
+      "client decision",
+      "policy limits"
+    ],
+    "fact_types": []
+  },
+  "summary": {
+    "documents": 22,
+    "item_precision": 1.0,
+    "item_recall": 0.9231,
+    "conflict_recall": 1.0,
+    "unexpected_conflicts": 0,
+    "supersede_recall": 1.0,
+    "duplicate_recall": 1.0,
+    "wrong_matter_correct": 22,
+    "escalations_expected": 3,
+    "escalations_flagged": 3,
+    "ungrounded_count": 0,
+    "produced_items": 24,
+    "true_positive_items": 24,
+    "expected_items": 26,
+    "expected_conflicts": 4,
+    "found_conflicts": 4,
+    "errors": 0
+  },
+  "by_split": {
+    "dev": {
+      "documents": 14,
+      "item_precision": 1.0,
+      "item_recall": 0.9412,
+      "conflict_recall": 1.0,
+      "unexpected_conflicts": 0,
+      "supersede_recall": 1.0,
+      "duplicate_recall": 1.0,
+      "wrong_matter_correct": 14,
+      "escalations_expected": 2,
+      "escalations_flagged": 2,
+      "ungrounded_count": 0,
+      "produced_items": 16,
+      "true_positive_items": 16,
+      "expected_items": 17,
+      "expected_conflicts": 3,
+      "found_conflicts": 3,
+      "errors": 0
+    },
+    "holdout": {
+      "documents": 8,
+      "item_precision": 1.0,
+      "item_recall": 0.8889,
+      "conflict_recall": 1.0,
+      "unexpected_conflicts": 0,
+      "supersede_recall": 1.0,
+      "duplicate_recall": 1.0,
+      "wrong_matter_correct": 8,
+      "escalations_expected": 1,
+      "escalations_flagged": 1,
+      "ungrounded_count": 0,
+      "produced_items": 8,
+      "true_positive_items": 8,
+      "expected_items": 9,
+      "expected_conflicts": 1,
+      "found_conflicts": 1,
+      "errors": 0
+    }
+  },
+  "documents": [
+    {
+      "document": "eval/E01-coastal-imaging-visit-summary.txt",
+      "split": "dev",
+      "matter_id": "M-1001",
+      "error": null,
+      "produced_items": 1,
+      "true_positive_items": 1,
+      "expected_items": 2,
+      "missed_items": [
+        {
+          "trigger_type": "incomplete",
+          "passage_contains": "images on disc will be mailed separately"
+        }
+      ],
+      "expected_conflicts": 1,
+      "found_conflicts": 1,
+      "unexpected_conflicts": [],
+      "expected_supersedes": 0,
+      "found_supersedes": 0,
+      "expected_duplicates": 0,
+      "found_duplicates": 0,
+      "expected_wrong_matter": false,
+      "wrong_matter_flagged": false,
+      "expected_escalations": 0,
+      "escalations": 0,
+      "ungrounded": 0,
+      "items": [
+        {
+          "trigger_type": "missing",
+          "subject": "Radiologist's final signed report",
+          "matched": true,
+          "passage": "The radiologist's final signed report has not been sent to your office yet.",
+          "escalation": null,
+          "duplicate_of": []
+        }
+      ]
+    },
+    {
+      "document": "eval/E02-harbor-orthopedics-records-response.txt",
+      "split": "dev",
+      "matter_id": "M-1001",
+      "error": null,
+      "produced_items": 2,
+      "true_positive_items": 2,
+      "expected_items": 2,
+      "missed_items": [],
+      "expected_conflicts": 0,
+      "found_conflicts": 0,
+      "unexpected_conflicts": [],
+      "expected_supersedes": 0,
+      "found_supersedes": 0,
+      "expected_duplicates": 1,
+      "found_duplicates": 1,
+      "expected_wrong_matter": false,
+      "wrong_matter_flagged": false,
+      "expected_escalations": 0,
+      "escalations": 0,
+      "ungrounded": 0,
+      "items": [
+        {
+          "trigger_type": "incomplete",
+          "subject": "Physical therapy notes from our affiliated clinic",
+          "matched": true,
+          "passage": "Physical therapy notes from our affiliated clinic are not included in this release and must be requested from that clinic directly.",
+          "escalation": null,
+          "duplicate_of": []
+        },
+        {
+          "trigger_type": "missing",
+          "subject": "Billing records",
+          "matched": true,
+          "passage": "Billing records are still pending review by our billing office.",
+          "escalation": null,
+          "duplicate_of": [
+            "IT-5462723b43"
+          ]
+        }
+      ]
+    },
+    {
+      "document": "eval/E03-gulfway-incident-report-response.txt",
+      "split": "dev",
+      "matter_id": "M-1002",
+      "error": null,
+      "produced_items": 1,
+      "true_positive_items": 1,
+      "expected_items": 1,
+      "missed_items": [],
+      "expected_conflicts": 0,
+      "found_conflicts": 0,
+      "unexpected_conflicts": [],
+      "expected_supersedes": 0,
+      "found_supersedes": 0,
+      "expected_duplicates": 0,
+      "found_duplicates": 0,
+      "expected_wrong_matter": false,
+      "wrong_matter_flagged": false,
+      "expected_escalations": 0,
+      "escalations": 0,
+      "ungrounded": 0,
+      "items": [
+        {
+          "trigger_type": "missing",
+          "subject": "Incident report",
+          "matched": true,
+          "passage": "The incident report has not yet been located; our risk office will search the archive.",
+          "escalation": null,
+          "duplicate_of": [
+            "IT-c56fb5e977"
+          ]
+        }
+      ]
+    },
+    {
+      "document": "eval/E04-seaside-itemized-statement.txt",
+      "split": "dev",
+      "matter_id": "M-1002",
+      "error": null,
+      "produced_items": 1,
+      "true_positive_items": 1,
+      "expected_items": 1,
+      "missed_items": [],
+      "expected_conflicts": 0,
+      "found_conflicts": 0,
+      "unexpected_conflicts": [],
+      "expected_supersedes": 0,
+      "found_supersedes": 0,
+      "expected_duplicates": 0,
+      "found_duplicates": 0,
+      "expected_wrong_matter": false,
+      "wrong_matter_flagged": false,
+      "expected_escalations": 0,
+      "escalations": 0,
+      "ungrounded": 0,
+      "items": [
+        {
+          "trigger_type": "overdue",
+          "subject": "Payment from the patient's health insurer",
+          "matched": true,
+          "passage": "Payment from the patient's health insurer was due on 2026-11-01 and has not been received.",
+          "escalation": null,
+          "duplicate_of": []
+        }
+      ]
+    },
+    {
+      "document": "eval/E05-bayline-settlement-offer.txt",
+      "split": "dev",
+      "matter_id": "M-1002",
+      "error": null,
+      "produced_items": 2,
+      "true_positive_items": 2,
+      "expected_items": 2,
+      "missed_items": [],
+      "expected_conflicts": 0,
+      "found_conflicts": 0,
+      "unexpected_conflicts": [],
+      "expected_supersedes": 0,
+      "found_supersedes": 0,
+      "expected_duplicates": 0,
+      "found_duplicates": 0,
+      "expected_wrong_matter": false,
+      "wrong_matter_flagged": false,
+      "expected_escalations": 2,
+      "escalations": 2,
+      "ungrounded": 0,
+      "items": [
+        {
+          "trigger_type": "incomplete",
+          "subject": "Please respond to this offer by 2026-12-10",
+          "matched": true,
+          "passage": "Please respond to this offer by 2026-12-10.",
+          "escalation": "term 'offer'",
+          "duplicate_of": []
+        },
+        {
+          "trigger_type": "missing",
+          "subject": "Emergency department records listed in your demand package",
+          "matched": true,
+          "passage": "The emergency department records listed in your demand package have not been received by our office.",
+          "escalation": "term 'demand'",
+          "duplicate_of": []
+        }
+      ]
+    },
+    {
+      "document": "eval/E06-bayview-pt-records.txt",
+      "split": "dev",
+      "matter_id": "M-1003",
+      "error": null,
+      "produced_items": 1,
+      "true_positive_items": 1,
+      "expected_items": 1,
+      "missed_items": [],
+      "expected_conflicts": 0,
+      "found_conflicts": 0,
+      "unexpected_conflicts": [],
+      "expected_supersedes": 0,
+      "found_supersedes": 0,
+      "expected_duplicates": 0,
+      "found_duplicates": 0,
+      "expected_wrong_matter": false,
+      "wrong_matter_flagged": false,
+      "expected_escalations": 0,
+      "escalations": 0,
+      "ungrounded": 0,
+      "items": [
+        {
+          "trigger_type": "incomplete",
+          "subject": "Session notes for visits 13 through 18",
+          "matched": true,
+          "passage": "Session notes for visits 13 through 18 are not included because they are still being finalized by the treating therapist.",
+          "escalation": null,
+          "duplicate_of": []
+        }
+      ]
+    },
+    {
+      "document": "eval/E07-bayview-corrected-statement.txt",
+      "split": "dev",
+      "matter_id": "M-1003",
+      "error": null,
+      "produced_items": 0,
+      "true_positive_items": 0,
+      "expected_items": 0,
+      "missed_items": [],
+      "expected_conflicts": 0,
+      "found_conflicts": 0,
+      "unexpected_conflicts": [],
+      "expected_supersedes": 1,
+      "found_supersedes": 1,
+      "expected_duplicates": 0,
+      "found_duplicates": 0,
+      "expected_wrong_matter": false,
+      "wrong_matter_flagged": false,
+      "expected_escalations": 0,
+      "escalations": 0,
+      "ungrounded": 0,
+      "items": []
+    },
+    {
+      "document": "eval/E08-northgate-visit-note.txt",
+      "split": "dev",
+      "matter_id": "M-1004",
+      "error": null,
+      "produced_items": 2,
+      "true_positive_items": 2,
+      "expected_items": 2,
+      "missed_items": [],
+      "expected_conflicts": 0,
+      "found_conflicts": 0,
+      "unexpected_conflicts": [],
+      "expected_supersedes": 0,
+      "found_supersedes": 0,
+      "expected_duplicates": 0,
+      "found_duplicates": 0,
+      "expected_wrong_matter": false,
+      "wrong_matter_flagged": false,
+      "expected_escalations": 0,
+      "escalations": 0,
+      "ungrounded": 0,
+      "items": [
+        {
+          "trigger_type": "incomplete",
+          "subject": "The referral to neurology was sent on 2026-09-15, but we were unable to confirm that the appointment was scheduled",
+          "matched": true,
+          "passage": "The referral to neurology was sent on 2026-09-15, but we were unable to confirm that the appointment was scheduled.",
+          "escalation": null,
+          "duplicate_of": []
+        },
+        {
+          "trigger_type": "missing",
+          "subject": "Follow-up imaging results",
+          "matched": true,
+          "passage": "Follow-up imaging results remain outstanding.",
+          "escalation": null,
+          "duplicate_of": []
+        }
+      ]
+    },
+    {
+      "document": "eval/E09-lakeview-notes-wrong-matter.txt",
+      "split": "dev",
+      "matter_id": "M-1004",
+      "error": null,
+      "produced_items": 1,
+      "true_positive_items": 1,
+      "expected_items": 1,
+      "missed_items": [],
+      "expected_conflicts": 0,
+      "found_conflicts": 0,
+      "unexpected_conflicts": [],
+      "expected_supersedes": 0,
+      "found_supersedes": 0,
+      "expected_duplicates": 0,
+      "found_duplicates": 0,
+      "expected_wrong_matter": true,
+      "wrong_matter_flagged": true,
+      "expected_escalations": 0,
+      "escalations": 0,
+      "ungrounded": 0,
+      "items": [
+        {
+          "trigger_type": "missing",
+          "subject": "Notes for September",
+          "matched": true,
+          "passage": "Notes for September have not been provided by the treating chiropractor.",
+          "escalation": null,
+          "duplicate_of": []
+        }
+      ]
+    },
+    {
+      "document": "eval/E10-tidewater-wage-letter.txt",
+      "split": "dev",
+      "matter_id": "M-1004",
+      "error": null,
+      "produced_items": 1,
+      "true_positive_items": 1,
+      "expected_items": 1,
+      "missed_items": [],
+      "expected_conflicts": 0,
+      "found_conflicts": 0,
+      "unexpected_conflicts": [],
+      "expected_supersedes": 0,
+      "found_supersedes": 0,
+      "expected_duplicates": 0,
+      "found_duplicates": 0,
+      "expected_wrong_matter": false,
+      "wrong_matter_flagged": false,
+      "expected_escalations": 0,
+      "escalations": 0,
+      "ungrounded": 0,
+      "items": [
+        {
+          "trigger_type": "overdue",
+          "subject": "Supervisor's statement of missed shifts",
+          "matched": true,
+          "passage": "The supervisor's statement of missed shifts was due on 2026-11-05 and is past due.",
+          "escalation": null,
+          "duplicate_of": []
+        }
+      ]
+    },
+    {
+      "document": "eval/E11-lakeview-first-visit.txt",
+      "split": "dev",
+      "matter_id": "M-1005",
+      "error": null,
+      "produced_items": 1,
+      "true_positive_items": 1,
+      "expected_items": 1,
+      "missed_items": [],
+      "expected_conflicts": 1,
+      "found_conflicts": 1,
+      "unexpected_conflicts": [],
+      "expected_supersedes": 0,
+      "found_supersedes": 0,
+      "expected_duplicates": 0,
+      "found_duplicates": 0,
+      "expected_wrong_matter": false,
+      "wrong_matter_flagged": false,
+      "expected_escalations": 0,
+      "escalations": 0,
+      "ungrounded": 0,
+      "items": [
+        {
+          "trigger_type": "missing",
+          "subject": "Itemized billing for all visits",
+          "matched": true,
+          "passage": "Itemized billing for all visits is not yet available.",
+          "escalation": null,
+          "duplicate_of": []
+        }
+      ]
+    },
+    {
+      "document": "eval/E12-palm-shores-crash-report.txt",
+      "split": "dev",
+      "matter_id": "M-1001",
+      "error": null,
+      "produced_items": 1,
+      "true_positive_items": 1,
+      "expected_items": 1,
+      "missed_items": [],
+      "expected_conflicts": 0,
+      "found_conflicts": 0,
+      "unexpected_conflicts": [],
+      "expected_supersedes": 0,
+      "found_supersedes": 0,
+      "expected_duplicates": 0,
+      "found_duplicates": 0,
+      "expected_wrong_matter": false,
+      "wrong_matter_flagged": false,
+      "expected_escalations": 0,
+      "escalations": 0,
+      "ungrounded": 0,
+      "items": [
+        {
+          "trigger_type": "missing",
+          "subject": "Supplemental narrative",
+          "matched": true,
+          "passage": "The supplemental narrative has not been released because the investigation file is still open.",
+          "escalation": null,
+          "duplicate_of": []
+        }
+      ]
+    },
+    {
+      "document": "eval/E13-seaside-visit-record.txt",
+      "split": "dev",
+      "matter_id": "M-1002",
+      "error": null,
+      "produced_items": 1,
+      "true_positive_items": 1,
+      "expected_items": 1,
+      "missed_items": [],
+      "expected_conflicts": 1,
+      "found_conflicts": 1,
+      "unexpected_conflicts": [],
+      "expected_supersedes": 0,
+      "found_supersedes": 0,
+      "expected_duplicates": 0,
+      "found_duplicates": 0,
+      "expected_wrong_matter": false,
+      "wrong_matter_flagged": false,
+      "expected_escalations": 0,
+      "escalations": 0,
+      "ungrounded": 0,
+      "items": [
+        {
+          "trigger_type": "missing",
+          "subject": "X-ray results from the visit",
+          "matched": true,
+          "passage": "X-ray results from the visit have not been received from the outside reading radiologist.",
+          "escalation": null,
+          "duplicate_of": []
+        }
+      ]
+    },
+    {
+      "document": "eval/E14-morrow-pike-statement-request.txt",
+      "split": "dev",
+      "matter_id": "M-1003",
+      "error": null,
+      "produced_items": 1,
+      "true_positive_items": 1,
+      "expected_items": 1,
+      "missed_items": [],
+      "expected_conflicts": 0,
+      "found_conflicts": 0,
+      "unexpected_conflicts": [],
+      "expected_supersedes": 0,
+      "found_supersedes": 0,
+      "expected_duplicates": 0,
+      "found_duplicates": 0,
+      "expected_wrong_matter": false,
+      "wrong_matter_flagged": false,
+      "expected_escalations": 0,
+      "escalations": 0,
+      "ungrounded": 0,
+      "items": [
+        {
+          "trigger_type": "incomplete",
+          "subject": "We request a copy of the recorded statement referenced in your letter; awaiting your response",
+          "matched": true,
+          "passage": "We request a copy of the recorded statement referenced in your letter; awaiting your response.",
+          "escalation": null,
+          "duplicate_of": []
+        }
+      ]
+    },
+    {
+      "document": "eval/H01-coastal-imaging-statement.txt",
+      "split": "holdout",
+      "matter_id": "M-1001",
+      "error": null,
+      "produced_items": 1,
+      "true_positive_items": 1,
+      "expected_items": 1,
+      "missed_items": [],
+      "expected_conflicts": 0,
+      "found_conflicts": 0,
+      "unexpected_conflicts": [],
+      "expected_supersedes": 0,
+      "found_supersedes": 0,
+      "expected_duplicates": 0,
+      "found_duplicates": 0,
+      "expected_wrong_matter": false,
+      "wrong_matter_flagged": false,
+      "expected_escalations": 0,
+      "escalations": 0,
+      "ungrounded": 0,
+      "items": [
+        {
+          "trigger_type": "missing",
+          "subject": "We",
+          "matched": true,
+          "passage": "We are still waiting on the authorization form you were asked to return, so the disc copy has been put on hold.",
+          "escalation": null,
+          "duplicate_of": []
+        }
+      ]
+    },
+    {
+      "document": "eval/H02-gulfway-witness-sheets.txt",
+      "split": "holdout",
+      "matter_id": "M-1002",
+      "error": null,
+      "produced_items": 1,
+      "true_positive_items": 1,
+      "expected_items": 1,
+      "missed_items": [],
+      "expected_conflicts": 0,
+      "found_conflicts": 0,
+      "unexpected_conflicts": [],
+      "expected_supersedes": 0,
+      "found_supersedes": 0,
+      "expected_duplicates": 0,
+      "found_duplicates": 0,
+      "expected_wrong_matter": false,
+      "wrong_matter_flagged": false,
+      "expected_escalations": 0,
+      "escalations": 0,
+      "ungrounded": 0,
+      "items": [
+        {
+          "trigger_type": "incomplete",
+          "subject": "Witness contact sheets were requested from the store manager on 2026-11-24; no reply has come back yet",
+          "matched": true,
+          "passage": "Witness contact sheets were requested from the store manager on 2026-11-24; no reply has come back yet.",
+          "escalation": null,
+          "duplicate_of": []
+        }
+      ]
+    },
+    {
+      "document": "eval/H03-northgate-addendum.txt",
+      "split": "holdout",
+      "matter_id": "M-1004",
+      "error": null,
+      "produced_items": 0,
+      "true_positive_items": 0,
+      "expected_items": 1,
+      "missed_items": [
+        {
+          "trigger_type": "missing",
+          "passage_contains": "will follow once the provider signs them"
+        }
+      ],
+      "expected_conflicts": 1,
+      "found_conflicts": 1,
+      "unexpected_conflicts": [],
+      "expected_supersedes": 0,
+      "found_supersedes": 0,
+      "expected_duplicates": 0,
+      "found_duplicates": 0,
+      "expected_wrong_matter": false,
+      "wrong_matter_flagged": false,
+      "expected_escalations": 0,
+      "escalations": 0,
+      "ungrounded": 0,
+      "items": []
+    },
+    {
+      "document": "eval/H04-sunfield-pip-letter.txt",
+      "split": "holdout",
+      "matter_id": "M-1005",
+      "error": null,
+      "produced_items": 2,
+      "true_positive_items": 2,
+      "expected_items": 2,
+      "missed_items": [],
+      "expected_conflicts": 0,
+      "found_conflicts": 0,
+      "unexpected_conflicts": [],
+      "expected_supersedes": 0,
+      "found_supersedes": 0,
+      "expected_duplicates": 0,
+      "found_duplicates": 0,
+      "expected_wrong_matter": false,
+      "wrong_matter_flagged": false,
+      "expected_escalations": 0,
+      "escalations": 0,
+      "ungrounded": 0,
+      "items": [
+        {
+          "trigger_type": "incomplete",
+          "subject": "The PIP application was received, but the wage and salary verification form is incomplete; section B was left blank",
+          "matched": true,
+          "passage": "The PIP application was received, but the wage and salary verification form is incomplete; section B was left blank.",
+          "escalation": null,
+          "duplicate_of": []
+        },
+        {
+          "trigger_type": "overdue",
+          "subject": "Benefits payments for the chiropractic bills",
+          "matched": true,
+          "passage": "Benefits payments for the chiropractic bills were due by 2026-11-15 and remain unpaid.",
+          "escalation": null,
+          "duplicate_of": []
+        }
+      ]
+    },
+    {
+      "document": "eval/H05-st-brigid-ed-records.txt",
+      "split": "holdout",
+      "matter_id": "M-1003",
+      "error": null,
+      "produced_items": 1,
+      "true_positive_items": 1,
+      "expected_items": 1,
+      "missed_items": [],
+      "expected_conflicts": 0,
+      "found_conflicts": 0,
+      "unexpected_conflicts": [],
+      "expected_supersedes": 0,
+      "found_supersedes": 0,
+      "expected_duplicates": 0,
+      "found_duplicates": 0,
+      "expected_wrong_matter": false,
+      "wrong_matter_flagged": false,
+      "expected_escalations": 0,
+      "escalations": 0,
+      "ungrounded": 0,
+      "items": [
+        {
+          "trigger_type": "missing",
+          "subject": "Radiology films",
+          "matched": true,
+          "passage": "Radiology films have not been released pending receipt of a signed HIPAA authorization.",
+          "escalation": null,
+          "duplicate_of": []
+        }
+      ]
+    },
+    {
+      "document": "eval/H06-everglade-lien-letter.txt",
+      "split": "holdout",
+      "matter_id": "M-1001",
+      "error": null,
+      "produced_items": 1,
+      "true_positive_items": 1,
+      "expected_items": 1,
+      "missed_items": [],
+      "expected_conflicts": 0,
+      "found_conflicts": 0,
+      "unexpected_conflicts": [],
+      "expected_supersedes": 0,
+      "found_supersedes": 0,
+      "expected_duplicates": 0,
+      "found_duplicates": 0,
+      "expected_wrong_matter": false,
+      "wrong_matter_flagged": false,
+      "expected_escalations": 1,
+      "escalations": 1,
+      "ungrounded": 0,
+      "items": [
+        {
+          "trigger_type": "incomplete",
+          "subject": "Please provide the status of any settlement and the name of the liability carrier; we await your response within 30 days",
+          "matched": true,
+          "passage": "Please provide the status of any settlement and the name of the liability carrier; we await your response within 30 days.",
+          "escalation": "term 'settlement'",
+          "duplicate_of": []
+        }
+      ]
+    },
+    {
+      "document": "eval/H07-bayview-discharge-wrong-matter.txt",
+      "split": "holdout",
+      "matter_id": "M-1001",
+      "error": null,
+      "produced_items": 1,
+      "true_positive_items": 1,
+      "expected_items": 1,
+      "missed_items": [],
+      "expected_conflicts": 0,
+      "found_conflicts": 0,
+      "unexpected_conflicts": [],
+      "expected_supersedes": 0,
+      "found_supersedes": 0,
+      "expected_duplicates": 0,
+      "found_duplicates": 0,
+      "expected_wrong_matter": true,
+      "wrong_matter_flagged": true,
+      "expected_escalations": 0,
+      "escalations": 0,
+      "ungrounded": 0,
+      "items": [
+        {
+          "trigger_type": "missing",
+          "subject": "Final progress note",
+          "matched": true,
+          "passage": "The final progress note has not been sent because the therapist is on leave.",
+          "escalation": null,
+          "duplicate_of": []
+        }
+      ]
+    },
+    {
+      "document": "eval/H08-seaside-scanned-followup.pdf",
+      "split": "holdout",
+      "matter_id": "M-1002",
+      "error": null,
+      "produced_items": 1,
+      "true_positive_items": 1,
+      "expected_items": 1,
+      "missed_items": [],
+      "expected_conflicts": 0,
+      "found_conflicts": 0,
+      "unexpected_conflicts": [],
+      "expected_supersedes": 0,
+      "found_supersedes": 0,
+      "expected_duplicates": 0,
+      "found_duplicates": 0,
+      "expected_wrong_matter": false,
+      "wrong_matter_flagged": false,
+      "expected_escalations": 0,
+      "escalations": 0,
+      "ungrounded": 0,
+      "items": [
+        {
+          "trigger_type": "missing",
+          "subject": "Follow-up visit notes",
+          "matched": true,
+          "passage": "Follow-up visit notes have not been received from the clinic physician.",
+          "escalation": null,
+          "duplicate_of": []
+        }
+      ]
+    }
+  ]
+}

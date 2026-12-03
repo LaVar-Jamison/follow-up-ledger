@@ -66,12 +66,12 @@ def grounded(passage: str, pages: list[dict], page: int) -> bool:
 def locate_lines(passage: str, page_text: str) -> tuple[int, int] | None:
     lines = page_text.split("\n")
     target = whitespace_normalized(passage).lower()
-    for i in range(len(lines)):
-        acc = ""
-        for j in range(i, min(len(lines), i + 8)):
-            acc = whitespace_normalized(acc + " " + lines[j]).lower()
-            if target in acc:
-                return i + 1, j + 1
+    # Smallest window first, so a one-line passage is reported as one line.
+    for size in range(1, 9):
+        for i in range(0, len(lines) - size + 1):
+            window = whitespace_normalized(" ".join(lines[i:i + size])).lower()
+            if target in window:
+                return i + 1, i + size
     return None
 
 

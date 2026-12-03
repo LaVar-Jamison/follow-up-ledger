@@ -1,0 +1,114 @@
+{
+  "E-01": {
+    "total": 121,
+    "passed": 121,
+    "seconds": 27.1,
+    "files": {
+      "test_access": 13,
+      "test_audit": 6,
+      "test_export_and_deadlines": 9,
+      "test_extraction": 12,
+      "test_guards": 45,
+      "test_performance": 2,
+      "test_release_and_config": 10,
+      "test_scenarios": 9,
+      "test_scope": 7,
+      "test_web": 8
+    }
+  },
+  "scenarios": {
+    "S1": [
+      7,
+      7
+    ],
+    "S2": [
+      6,
+      6
+    ],
+    "S3": [
+      9,
+      9
+    ],
+    "S4": [
+      5,
+      5
+    ],
+    "S5": [
+      6,
+      6
+    ],
+    "S6": [
+      6,
+      6
+    ],
+    "S7": [
+      5,
+      5
+    ],
+    "S8": [
+      7,
+      7
+    ]
+  },
+  "audit": {
+    "events": 105,
+    "gaps": [],
+    "missing_actor_or_time": 0,
+    "ok": true,
+    "system_changes": 0,
+    "escalated_without_decision": 0
+  },
+  "export_matches": 5,
+  "model_calls": 9,
+  "E-03": {
+    "documents": 22,
+    "item_precision": 1.0,
+    "item_recall": 0.9231,
+    "conflict_recall": 1.0,
+    "unexpected_conflicts": 0,
+    "supersede_recall": 1.0,
+    "duplicate_recall": 1.0,
+    "wrong_matter_correct": 22,
+    "escalations_expected": 3,
+    "escalations_flagged": 3,
+    "ungrounded_count": 0,
+    "produced_items": 24,
+    "true_positive_items": 24,
+    "expected_items": 26,
+    "expected_conflicts": 4,
+    "found_conflicts": 4,
+    "errors": 0
+  },
+  "E-05": {
+    "denied_paths": 4
+  },
+  "E-07": {
+    "items": 200,
+    "view_p95": 0.03425805599999876,
+    "view_median": 0.029148245999977007,
+    "filter_p95": 0.009852451999904588,
+    "generation": [
+      [
+        "E01-coastal-imaging-visit-summary.txt",
+        0.00267105700004322
+      ],
+      [
+        "E05-bayline-settlement-offer.txt",
+        0.0018320149997634871
+      ],
+      [
+        "E08-northgate-visit-note.txt",
+        0.0017760879995876167
+      ],
+      [
+        "H08-seaside-scanned-followup.pdf",
+        0.46397362000016074
+      ]
+    ]
+  },
+  "E-11": {
+    "files": 51,
+    "problems": [],
+    "ok": true
+  }
+}
