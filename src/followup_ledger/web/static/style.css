@@ -80,3 +80,5 @@ details.act summary { cursor: pointer; font-weight: 600; font-size: 13px; }
 .trail td { font-size: 12px; }
 .login { max-width: 380px; margin: 70px auto; }
 .passage { background: #fffbeb; border-left: 3px solid #f59e0b; padding: 6px 8px; font-size: 12.5px; margin: 4px 0; }
+.mt { margin-top: 12px; } .m0 { margin: 0; } td.num { text-align: right; }
+header.top input.search { height: 28px; width: 170px; padding: 2px 8px; border-radius: 4px; border: 0; }

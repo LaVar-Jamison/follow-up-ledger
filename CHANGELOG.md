@@ -7,4 +7,4 @@
   matter view, deadline monitor, attorney queue and decisions, reconciled summary export, append-only audit.
 - Administrator console: settings, release evaluation and approval, unassigned and orphaned items.
 - Providers: local-rules (default), anthropic (adapter), null (negative control).
-- 121 tests; evidence pack E-01 to E-13; design changes CH-9 to CH-20 recorded in `docs/architecture.md`.
+- 122 tests; evidence pack E-01 to E-13; design changes CH-9 to CH-20 recorded in `docs/architecture.md`.

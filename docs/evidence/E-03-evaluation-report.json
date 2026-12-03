@@ -149,7 +149,7 @@
           "passage": "Billing records are still pending review by our billing office.",
           "escalation": null,
           "duplicate_of": [
-            "IT-5462723b43"
+            "IT-a548a1d8ec"
           ]
         }
       ]
@@ -183,7 +183,7 @@
           "passage": "The incident report has not yet been located; our risk office will search the archive.",
           "escalation": null,
           "duplicate_of": [
-            "IT-c56fb5e977"
+            "IT-5e12b03459"
           ]
         }
       ]

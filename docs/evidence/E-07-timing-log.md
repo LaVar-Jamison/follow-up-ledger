@@ -1,13 +1,13 @@
 # Evidence E-07: Timing log (NFR-01, NFR-02)
 
-Generated 2026-12-03T17:00:46+00:00 by `scripts/run_evidence.py` (Python 3.13.18, Linux). Synthetic data only.
+Generated 2026-12-03T20:32:58+00:00 by `scripts/run_evidence.py` (Python 3.13.18, Linux). Synthetic data only.
 
 Matter M-1001 loaded with 200 items. 20 loads of the matter view and 20 overdue-queue filters through the web stack (FastAPI test client, in-process, no network latency).
 
 | Measure | p95 | Median | Limit | Met |
 |---|---:|---:|---|---|
-| Matter view, 200 items | 0.034 s | 0.029 s | 3 s | yes |
-| Overdue filter | 0.010 s | 0.009 s | 1 s | yes |
+| Matter view, 200 items | 0.037 s | 0.023 s | 3 s | yes |
+| Overdue filter | 0.010 s | 0.008 s | 1 s | yes |
 
 | Document | Submit + extract + check + create (s) | Limit |
 |---|---:|---|

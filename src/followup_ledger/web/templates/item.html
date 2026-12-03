@@ -20,7 +20,7 @@
 {% if it.wrong_matter_hold %}<div>Wrong matter?</div><div><b>Document says:</b> {{ it.identifying.get('client_name','?') }}, incident {{ it.identifying.get('incident_date','?') }}<br><b>This matter:</b> {{ it.matter_client_name }}, incident {{ it.matter_incident_date }}</div>{% endif %}
 {% if it.state == 'CLOSED' %}<div>Closed</div><div>{{ it.resolution_type }} by {{ names.get(it.closed_by, it.closed_by) }} at {{ it.closed_at[:16] }}; evidence: {{ it.evidence_ref }}</div>{% endif %}
 {% if it.resolution_basis %}<div>Conflict resolution</div><div>{{ it.resolution_basis }}</div>{% endif %}
-</div><p class="notice" style="margin-top:8px">{{ notice }}</p></div>
+</div><p class="notice mt">{{ notice }}</p></div>
 {% if it.facts %}<div class="card"><h2>Facts</h2><table><tr><th>Role</th><th>Fact</th><th>Value</th><th>Label</th><th>Source</th></tr>
 {% for f in it.facts %}<tr><td class="small">{{ f.role }}</td><td class="mono">{{ f.subject_key }}</td><td><b>{{ f.value }}</b>{% if it.accepted_fact_id == f.fact_id %} <span class="pill st-OPEN">accepted</span>{% endif %}</td><td>{{ m.label(f.provenance_label, labels) }}</td>
 <td class="small">{% if f.src_document_id %}<a href="/documents/{{ f.src_document_id }}/pages/{{ f.src_page or 1 }}{% if f.src_line_start %}?hl={{ f.src_line_start }}-{{ f.src_line_end }}{% endif %}">document, p.{{ f.src_page }}</a>{% else %}{{ f.src_communication }}{% endif %} ({{ f.src_date }})<div class="muted">{{ f.src_passage or '' }}</div></td></tr>{% endfor %}</table>

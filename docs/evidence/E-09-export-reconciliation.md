@@ -1,6 +1,6 @@
 # Evidence E-09: Export reconciliation
 
-Generated 2026-12-03T17:00:41+00:00 by `scripts/run_evidence.py` (Python 3.13.18, Linux). Synthetic data only.
+Generated 2026-12-03T20:32:54+00:00 by `scripts/run_evidence.py` (Python 3.13.18, Linux). Synthetic data only.
 
 Each summary's counts are recomputed by EXP independently of the matter view and compared before the file is released (CT-10). Run after scenarios S1-S8.
 

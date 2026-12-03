@@ -107,3 +107,12 @@ def test_json_api_contract(app, ledger):
                json={"action": "assign", "payload": {"owner_id": "u-paralegal"}, "expected_version": 99})
     assert r.status_code == 409 and r.json()["error"] == "stale_version"
     assert c.post("/api/matters/M-1002/items", json={}).status_code == 403   # no CSRF header
+
+
+def test_templates_have_no_inline_style_attributes():
+    """The Content-Security-Policy (style-src 'self') blocks inline style attributes, so none may exist."""
+    from pathlib import Path
+
+    import followup_ledger.web.app as web_app
+    for p in (Path(web_app.__file__).parent / "templates").glob("*.html"):
+        assert 'style="' not in p.read_text(), p.name

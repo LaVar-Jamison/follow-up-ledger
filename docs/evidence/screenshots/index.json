@@ -12,11 +12,11 @@
       ],
       "sections": 5,
       "bottoms": [
-        434,
-        434,
-        434,
-        719,
-        719
+        426,
+        426,
+        426,
+        711,
+        711
       ],
       "all_visible": true
     }
@@ -29,42 +29,42 @@
   {
     "file": "03-run-extracted.png",
     "caption": "S1: document stored and extracted; candidates listed as not confirmed",
-    "url": "/runs/RUN-548aa8dce6"
+    "url": "/runs/RUN-4d7ce6d215"
   },
   {
     "file": "04-conflict-candidate.png",
     "caption": "S1: candidate conflict shows both values, each with its own source; nothing overwritten",
-    "url": "/items/IT-3f8d1addbb"
+    "url": "/items/IT-be27841361"
   },
   {
     "file": "05-conflict-confirmed.png",
     "caption": "S1: paralegal confirmed; item OPEN with owner and dated basis; both facts relabeled Conflicting",
-    "url": "/items/IT-3f8d1addbb?msg=confirm%20recorded.%20State%3A%20OPEN"
+    "url": "/items/IT-be27841361?msg=confirm%20recorded.%20State%3A%20OPEN"
   },
   {
     "file": "06-close-refused.png",
     "caption": "S1: close refused with a named reason until a person records which fact is accepted",
-    "url": "/items/IT-3f8d1addbb/actions"
+    "url": "/items/IT-be27841361/actions"
   },
   {
     "file": "07-source-highlight.png",
     "caption": "Source opens in one action with the passage highlighted (NFR-03)",
-    "url": "/documents/DOC-747cd186ca/pages/1?hl=10-10"
+    "url": "/documents/DOC-2300c7188e/pages/1?hl=10-10"
   },
   {
     "file": "08-escalated.png",
     "caption": "S3: offer item matched the escalation list and went to the attorney queue on confirmation",
-    "url": "/items/IT-2ca79bdf89?msg=confirm%20recorded.%20State%3A%20ESCALATED"
+    "url": "/items/IT-e917706b11?msg=confirm%20recorded.%20State%3A%20ESCALATED"
   },
   {
     "file": "09-wrong-matter-hold.png",
     "caption": "S5: wrong-matter hold shows both client names; confirm is not offered",
-    "url": "/items/IT-c0fb4e114a"
+    "url": "/items/IT-91b31385e3"
   },
   {
     "file": "10-run-failed-unreadable.png",
     "caption": "S8: unreadable scan fails with a named reason; retry and manual registration offered",
-    "url": "/runs/RUN-da9718f918"
+    "url": "/runs/RUN-7079c05e0a"
   },
   {
     "file": "11-matter-after.png",
@@ -84,7 +84,7 @@
   {
     "file": "14-attorney-decided.png",
     "caption": "S3: attorney decision recorded with person and time; only then does the item close",
-    "url": "/items/IT-2ca79bdf89?msg=decide%20recorded.%20State%3A%20CLOSED"
+    "url": "/items/IT-e917706b11?msg=decide%20recorded.%20State%3A%20CLOSED"
   },
   {
     "file": "15-admin-console.png",
@@ -94,12 +94,12 @@
   {
     "file": "16-release-evaluation.png",
     "caption": "Release evaluation report against the NFR-11 thresholds, dev and holdout splits",
-    "url": "/admin/releases/REL-c4897c9ccd"
+    "url": "/admin/releases/REL-51922e98c4"
   },
   {
     "file": "17-approval-refused.png",
     "caption": "S6: a release below threshold cannot be approved",
-    "url": "/admin/releases/REL-2d13a39ec6?msg=Approval%20refused%3A%20evaluation%20is%20below%20the%20NFR-11%20thresholds%20%28conflict%20recall%200.00%20vs%200.9%2C%20item%20precision%200.00%20vs%200.8%2C%20ungrounded%200%20vs%200%29."
+    "url": "/admin/releases/REL-092ea5032a?err=Approval%20refused%3A%20evaluation%20is%20below%20the%20NFR-11%20thresholds%20%28conflict%20recall%200.00%20vs%200.9%2C%20item%20precision%200.00%20vs%200.8%2C%20ungrounded%200%20vs%200%29."
   },
   {
     "file": "18-audit-history.png",

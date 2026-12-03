@@ -1,6 +1,6 @@
 # Evidence E-06: Model request log
 
-Generated 2026-12-03T17:00:41+00:00 by `scripts/run_evidence.py` (Python 3.13.18, Linux). Synthetic data only.
+Generated 2026-12-03T20:32:54+00:00 by `scripts/run_evidence.py` (Python 3.13.18, Linux). Synthetic data only.
 
 9 provider calls were made during S1-S8. Every captured request contains only these top-level fields: matter_ref, output_schema, pages, prompt_version.
 
@@ -8,21 +8,21 @@ The matter is identified only by an opaque reference (`MREF-...`), never by matt
 
 | When | Run | Provider | Endpoint | Outcome | matter_ref | prompt | pages |
 |---|---|---|---|---|---|---|---:|
-| 2026-12-03T17:00:40 | RUN-3a26375407 | local-rules | local://rules (no network) | ok (attempt 1) | MREF-2773f3c6052e | extract-v1 | 1 |
-| 2026-12-03T17:00:40 | RUN-6c37ebd15c | local-rules | local://rules (no network) | ok (attempt 1) | MREF-7105bf9b2380 | extract-v1 | 1 |
-| 2026-12-03T17:00:40 | RUN-6258e463c6 | local-rules | local://rules (no network) | ok (attempt 1) | MREF-feeeab83b6ed | extract-v1 | 1 |
-| 2026-12-03T17:00:41 | RUN-bf2cb6ba71 | local-rules | local://rules (no network) | ok (attempt 1) | MREF-7105bf9b2380 | extract-v1 | 1 |
-| 2026-12-03T17:00:41 | RUN-5c11509f57 | local-rules | local://rules (no network) | ok (attempt 1) | MREF-e0a628e65277 | extract-v1 | 1 |
-| 2026-12-03T17:00:41 | RUN-e37abd2618 | local-rules | local://forced-timeout | timeout (attempt 1) | MREF-7105bf9b2380 | extract-v1 | 1 |
-| 2026-12-03T17:00:41 | RUN-e37abd2618 | local-rules | local://forced-timeout | timeout (attempt 2) | MREF-7105bf9b2380 | extract-v1 | 1 |
-| 2026-12-03T17:00:41 | RUN-066ce4e986 | local-rules | local://malformed | ok (attempt 1) | MREF-7105bf9b2380 | extract-v1 | 1 |
-| 2026-12-03T17:00:41 | RUN-2a110ff640 | local-rules | local://rules (no network) | ok (attempt 1) | MREF-7105bf9b2380 | extract-v1 | 1 |
+| 2026-12-03T20:32:52 | RUN-03e1cacbc7 | local-rules | local://rules (no network) | ok (attempt 1) | MREF-120d656de143 | extract-v1 | 1 |
+| 2026-12-03T20:32:52 | RUN-a25fe5bf1f | local-rules | local://rules (no network) | ok (attempt 1) | MREF-447c64b03edd | extract-v1 | 1 |
+| 2026-12-03T20:32:52 | RUN-2bf5ff71f3 | local-rules | local://rules (no network) | ok (attempt 1) | MREF-6edecaed8b5b | extract-v1 | 1 |
+| 2026-12-03T20:32:53 | RUN-a4c6065b00 | local-rules | local://rules (no network) | ok (attempt 1) | MREF-447c64b03edd | extract-v1 | 1 |
+| 2026-12-03T20:32:53 | RUN-70d62d9ae7 | local-rules | local://rules (no network) | ok (attempt 1) | MREF-30c4ec9f43da | extract-v1 | 1 |
+| 2026-12-03T20:32:53 | RUN-6c507064b4 | local-rules | local://forced-timeout | timeout (attempt 1) | MREF-447c64b03edd | extract-v1 | 1 |
+| 2026-12-03T20:32:53 | RUN-6c507064b4 | local-rules | local://forced-timeout | timeout (attempt 2) | MREF-447c64b03edd | extract-v1 | 1 |
+| 2026-12-03T20:32:53 | RUN-aa3787c26b | local-rules | local://malformed | ok (attempt 1) | MREF-447c64b03edd | extract-v1 | 1 |
+| 2026-12-03T20:32:53 | RUN-71e018ad6b | local-rules | local://rules (no network) | ok (attempt 1) | MREF-447c64b03edd | extract-v1 | 1 |
 
 Sample captured request (first call):
 
 ```json
 {
-  "matter_ref": "MREF-2773f3c6052e",
+  "matter_ref": "MREF-120d656de143",
   "output_schema": "(candidate JSON schema, omitted here)",
   "pages": [
     {

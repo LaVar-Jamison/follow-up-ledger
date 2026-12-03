@@ -1,6 +1,6 @@
 # Evidence E-12: Scope review (FR-17, NFR-09)
 
-Generated 2026-12-03T17:00:46+00:00 by `scripts/run_evidence.py` (Python 3.13.18, Linux). Synthetic data only.
+Generated 2026-12-03T20:32:58+00:00 by `scripts/run_evidence.py` (Python 3.13.18, Linux). Synthetic data only.
 
 Automated checks live in `tests/test_scope.py` and pass in E-01. Summary:
 

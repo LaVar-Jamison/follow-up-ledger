@@ -112,6 +112,7 @@ def create_app(ledger: Ledger | None = None, settings: Settings | None = None) -
             rel = cfg.active_release(ledger)
             ctx.setdefault("release", rel)
             ctx.setdefault("today", ledger.clock.today().isoformat())
+        ctx.setdefault("error", request.query_params.get("err"))
         return templates.TemplateResponse(request, name, ctx | {"csrf": csrf, "msg": request.query_params.get("msg")},
                                           status_code=status)
 
@@ -366,7 +367,7 @@ def create_app(ledger: Ledger | None = None, settings: Settings | None = None) -
         except LedgerError as e:
             if e.status != 409:
                 raise
-            return RedirectResponse(f"/admin/releases/{release_id}?msg={quote(e.reason)}", status_code=303)
+            return RedirectResponse(f"/admin/releases/{release_id}?err={quote(e.reason)}", status_code=303)
         if settings.sync_extraction:
             ext.resume_held(ledger)
         else:

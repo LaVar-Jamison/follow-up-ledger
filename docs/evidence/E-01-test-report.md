@@ -1,8 +1,8 @@
 # Evidence E-01: Test suite report (guards G1-G11 and all other suites)
 
-Generated 2026-12-03T17:00:39+00:00 by `scripts/run_evidence.py` (Python 3.13.18, Linux). Synthetic data only.
+Generated 2026-12-03T20:32:51+00:00 by `scripts/run_evidence.py` (Python 3.13.18, Linux). Synthetic data only.
 
-**121 of 121 tests passed** in 27.1 s. Exit code 0.
+**122 of 122 tests passed** in 27.3 s. Exit code 0.
 
 | Test file | Tests | Passed |
 |---|---:|---:|
@@ -15,7 +15,7 @@ Generated 2026-12-03T17:00:39+00:00 by `scripts/run_evidence.py` (Python 3.13.18
 | `test_release_and_config.py` | 10 | 10 |
 | `test_scenarios.py` | 9 | 9 |
 | `test_scope.py` | 7 | 7 |
-| `test_web.py` | 8 | 8 |
+| `test_web.py` | 9 | 9 |
 
 ## Guard tests (E-01 proper)
 

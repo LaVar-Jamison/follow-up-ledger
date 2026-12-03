@@ -1,6 +1,6 @@
 # Evidence E-03: Evaluation report (NFR-11)
 
-Generated 2026-12-03T17:00:43+00:00 by `scripts/run_evidence.py` (Python 3.13.18, Linux). Synthetic data only.
+Generated 2026-12-03T20:32:55+00:00 by `scripts/run_evidence.py` (Python 3.13.18, Linux). Synthetic data only.
 
 Provider `local-rules` (model version local-rules-1.0), prompt extract-v1, on 22 labeled synthetic documents (14 dev, 8 holdout; one holdout document is an image-only scan read by OCR).
 

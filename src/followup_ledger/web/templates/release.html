@@ -2,7 +2,7 @@
 <h1>Release {{ rel.release_id }}</h1>
 <div class="grid cols-2"><div class="card"><div class="kv"><div>Provider</div><div>{{ rel.provider }}</div><div>Model version</div><div>{{ rel.model_version }}</div><div>Prompt version</div><div>{{ rel.prompt_version }}</div><div>Rules version</div><div class="mono">{{ rel.rules_version }}</div>
 <div>Created</div><div>{{ rel.created_by }} at {{ rel.created_at[:16] }}</div><div>Approved</div><div>{{ (rel.approved_by ~ ' at ' ~ rel.approved_at[:16]) if rel.approved_by else 'not approved' }}</div></div>
-{% if not rel.approved_by %}<form method="post" action="/admin/releases/{{ rel.release_id }}/approve" style="margin-top:10px"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn">Approve and activate</button> <span class="small muted">Refused if below threshold or if the rules changed since evaluation.</span></form>{% endif %}</div>
+{% if not rel.approved_by %}<form method="post" action="/admin/releases/{{ rel.release_id }}/approve" class="mt"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn">Approve and activate</button> <span class="small muted">Refused if below threshold or if the rules changed since evaluation.</span></form>{% endif %}</div>
 <div class="card"><h2>Evaluation (NFR-11)</h2><table><tr><th>Metric</th><th>All</th><th>Dev</th><th>Holdout</th><th>Threshold</th></tr>
 {% set s = report.summary %}{% set d = report.by_split.dev %}{% set h = report.by_split.holdout %}
 <tr><td>Conflict recall</td><td><b>{{ s.conflict_recall }}</b></td><td>{{ d.conflict_recall }}</td><td>{{ h.conflict_recall }}</td><td>&ge; {{ thresholds[0] }}</td></tr>
@@ -11,6 +11,6 @@
 <tr><td>Item recall (reported)</td><td>{{ s.item_recall }}</td><td>{{ d.item_recall }}</td><td>{{ h.item_recall }}</td><td></td></tr>
 <tr><td>Supersession recall</td><td>{{ s.supersede_recall }}</td><td>{{ d.supersede_recall }}</td><td>{{ h.supersede_recall }}</td><td></td></tr>
 <tr><td>Wrong-matter correct</td><td>{{ s.wrong_matter_correct }}/{{ s.documents }}</td><td>{{ d.wrong_matter_correct }}/{{ d.documents }}</td><td>{{ h.wrong_matter_correct }}/{{ h.documents }}</td><td></td></tr></table></div></div>
-<div class="card" style="margin-top:12px"><h2>Per document</h2><table><tr><th>Document</th><th>Split</th><th>Items (TP/produced/expected)</th><th>Conflicts</th><th>Missed</th><th>Ungrounded</th></tr>
+<div class="card mt"><h2>Per document</h2><table><tr><th>Document</th><th>Split</th><th>Items (TP/produced/expected)</th><th>Conflicts</th><th>Missed</th><th>Ungrounded</th></tr>
 {% for x in report.documents %}<tr><td class="mono">{{ x.document }}</td><td>{{ x.split }}</td><td>{{ x.true_positive_items }}/{{ x.produced_items }}/{{ x.expected_items }}</td><td>{{ x.found_conflicts }}/{{ x.expected_conflicts }}</td><td class="small">{% for mi in x.missed_items %}{{ mi.trigger_type }}: "{{ mi.passage_contains }}"<br>{% endfor %}</td><td>{{ x.ungrounded }}</td></tr>{% endfor %}</table></div>
 {% endblock %}

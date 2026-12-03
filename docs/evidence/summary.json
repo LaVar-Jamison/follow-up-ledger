@@ -1,8 +1,8 @@
 {
   "E-01": {
-    "total": 121,
-    "passed": 121,
-    "seconds": 27.1,
+    "total": 122,
+    "passed": 122,
+    "seconds": 27.3,
     "files": {
       "test_access": 13,
       "test_audit": 6,
@@ -13,7 +13,7 @@
       "test_release_and_config": 10,
       "test_scenarios": 9,
       "test_scope": 7,
-      "test_web": 8
+      "test_web": 9
     }
   },
   "scenarios": {
@@ -84,25 +84,25 @@
   },
   "E-07": {
     "items": 200,
-    "view_p95": 0.03425805599999876,
-    "view_median": 0.029148245999977007,
-    "filter_p95": 0.009852451999904588,
+    "view_p95": 0.036810424000009334,
+    "view_median": 0.022770143999991888,
+    "filter_p95": 0.009855903000016042,
     "generation": [
       [
         "E01-coastal-imaging-visit-summary.txt",
-        0.00267105700004322
+        0.003147376000015356
       ],
       [
         "E05-bayline-settlement-offer.txt",
-        0.0018320149997634871
+        0.0020383990000709673
       ],
       [
         "E08-northgate-visit-note.txt",
-        0.0017760879995876167
+        0.002273908000006486
       ],
       [
         "H08-seaside-scanned-followup.pdf",
-        0.46397362000016074
+        0.46427805600001193
       ]
     ]
   },

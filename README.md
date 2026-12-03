@@ -2,7 +2,7 @@
 
 **A sourced follow-up register for a personal-injury law office. AI proposes; a named person decides.**
 
-[![CI](https://github.com/OWNER/follow-up-ledger/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/follow-up-ledger/actions/workflows/ci.yml)
+[![CI](https://github.com/LaVar-Jamison/follow-up-ledger/actions/workflows/ci.yml/badge.svg)](https://github.com/LaVar-Jamison/follow-up-ledger/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.11%2B-blue)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 ![Data: synthetic only](https://img.shields.io/badge/data-synthetic%20only-orange)
@@ -20,7 +20,7 @@ arriving documents.
 ## Contents
 
 - [The problem](#the-problem) · [What the prototype does](#what-the-prototype-does) · [Architecture](#architecture)
-- [Quick start](#quick-start) · [Demonstration path](#demonstration-path) · [Configuration](#configuration)
+- [Quick start](#quick-start) · [Live demonstration](#live-demonstration) · [Demonstration path](#demonstration-path) · [Configuration](#configuration)
 - [Testing and evidence](#testing-and-evidence) · [Using a hosted model](#using-a-hosted-model)
 - [Repository layout](#repository-layout) · [Known limitations](#known-limitations) · [AI assistance](#ai-assistance)
 
@@ -107,7 +107,7 @@ is traced to code, tests and evidence in [docs/traceability.md](docs/traceabilit
 fail with the named reason "unreadable" and the manual path still works). Tested on Linux with Python 3.13.
 
 ```bash
-git clone https://github.com/OWNER/follow-up-ledger.git
+git clone https://github.com/LaVar-Jamison/follow-up-ledger.git
 cd follow-up-ledger
 python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -e ".[dev]"
@@ -129,6 +129,17 @@ Or with `make`: `make install`, `make demo`, `make serve`, `make test`, `make ev
 | `u-intake` | Intake specialist (Ian Mercer) | all five |
 | `u-attorney` | Attorney (Avery Stone) | all five |
 | `u-admin` | Office administrator (Odessa Grant) | all five |
+
+## Live demonstration
+
+**Recorded demonstration (2 min 35 s, captioned):** [docs/demo/follow-up-ledger-demo.mp4](docs/demo/follow-up-ledger-demo.mp4).
+It drives the real application in a browser through the normal path (a document arrives, a conflict is
+confirmed, resolved and closed) and five exception paths (close refused, wrong-matter hold, unreadable scan,
+escalation to the attorney, release refused below threshold). Regenerate it with `python scripts/record_demo.py`
+against a fresh `ledger demo`. Screenshots of the same path are in [docs/evidence/screenshots/](docs/evidence/screenshots/).
+
+The prototype is not deployed publicly, because it is a single-office prototype on synthetic data with local
+accounts; it is run locally with the three commands in [Quick start](#quick-start).
 
 ## Demonstration path
 
@@ -177,7 +188,7 @@ active release (NFR-12).
 ## Testing and evidence
 
 ```bash
-pytest                         # 121 tests: guards, scenarios, access, audit, extraction, gate, export, scope, web, timing
+pytest                         # 122 tests: guards, scenarios, access, audit, extraction, gate, export, scope, web, timing
 ruff check src tests           # lint
 ledger scenarios               # S1-S8 end to end -> docs/evidence/E-02-scenario-run-log.md
 ledger evaluate                # NFR-11 evaluation -> docs/evidence/E-03-evaluation-report.json
@@ -189,7 +200,7 @@ Latest results (also in [docs/evidence/](docs/evidence/)):
 
 | Evidence | Result |
 |---|---|
-| E-01 test suite | 121 of 121 passed; guard tests cover G1-G11 with accepted and refused cases and every action as the system actor |
+| E-01 test suite | 122 of 122 passed; guard tests cover G1-G11 with accepted and refused cases and every action as the system actor |
 | E-02 scenarios S1-S8 | 51 of 51 checks passed |
 | E-03 evaluation (local-rules, 22 docs) | conflict recall 1.00, item precision 1.00, ungrounded 0, item recall 0.92 (2 honest misses) |
 | E-04 audit | no sequence gaps; 0 consequential changes by the system; 0 escalated items closed without an attorney decision |
@@ -255,5 +266,5 @@ See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) and [CODE_OF_
 Released under the [MIT License](LICENSE).
 
 **Author:** LaVar J. Jamison Jr. (jamisonl2023@fau.edu), Computer Engineering, Florida Atlantic University.
-**Repository:** https://github.com/OWNER/follow-up-ledger
+**Repository:** https://github.com/LaVar-Jamison/follow-up-ledger
 **Solution Design Report:** [docs/Final-Solution-Design-Report.pdf](docs/Final-Solution-Design-Report.pdf)
